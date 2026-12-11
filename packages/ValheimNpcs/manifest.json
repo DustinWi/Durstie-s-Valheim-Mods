@@ -1,7 +1,0 @@
-{
-  "name": "ValheimNpcs",
-  "version_number": "0.17.12",
-  "website_url": "",
-  "description": "Server-side NPCs: recruit surrendered creatures to follow, gather, hunt, build from blueprints and work shops. Players need nothing installed. Chat: npc list.",
-  "dependencies": ["denikson-BepInExPack_Valheim-5.4.2202"]
-}
