@@ -2,6 +2,8 @@
 
 Mods and mod packs for Valheim servers on Durstie's portal. Server owners see them in the portal's mod list as "Durstie's collection", next to the mods from Thunderstore.
 
+**A note on how these mods are made:** I build these mods with the help of AI coding agents. I'm telling you so you know how they're made. If you'd rather not use tools made with AI, I respect that, and I want you to have what you need to make that choice.
+
 ## Mods
 
 | Mod | What it does | Docs |
