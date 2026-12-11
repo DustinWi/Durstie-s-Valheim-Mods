@@ -2,6 +2,20 @@
 
 Mods and mod packs for Valheim servers on Durstie's portal. Server owners see them in the portal's mod list as "Durstie's collection", next to the mods from Thunderstore.
 
+## Mods
+
+| Mod | What it does | Docs |
+|---|---|---|
+| [Valheim NPCs](packages/ValheimNpcs/) (`Durstie-ValheimNpcs`) | Server-side NPCs. Make creatures surrender, recruit them, and have them follow you, fight, gather, hunt, build from blueprints and work shops (cook, repairman, maintenance worker, farmer). Players need nothing installed: everything is typed in chat (`npc list`). | [README](packages/ValheimNpcs/README.md) · [Field guide](docs/ValheimNpcs/guide.html) |
+
+### Installing a mod
+
+On Durstie's portal, pick the mod from "Durstie's collection" and the portal installs it with its dependencies.
+
+On your own dedicated server, install [BepInExPack_Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/), download the mod's zip from [Releases](https://github.com/DustinWi/Durstie-s-Valheim-Mods/releases), and copy its `plugins/` folder into `BepInEx/plugins/<Name>/` and its `config/` folder (if any) into `BepInEx/config/`. Each mod's README covers its own setup.
+
+The field guide is a single HTML page: download it and open it in a browser.
+
 ## How it works
 
 Each folder in `packages/` is one package in [Thunderstore format](https://thunderstore.io/c/valheim/create/docs/). In the portal it's called `Durstie-<Name>`.
