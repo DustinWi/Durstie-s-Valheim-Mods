@@ -18,7 +18,7 @@ All of these mods are aimed at servers with vanilla players, including Xbox play
 
 | Mod | What it does | Vanilla players | Docs |
 |---|---|---|---|
-| [Valheim NPCs](docs/ValheimNpcs/README.md) (`Durstie-ValheimNpcs`) | Server-side NPCs. Make creatures surrender, recruit them, and have them follow you, fight, gather, hunt, build from blueprints and work shops (cook, repairman, maintenance worker, farmer). Players need nothing installed: everything is typed in chat (`npc list`). | Full | [README](docs/ValheimNpcs/README.md) · [Field guide](docs/ValheimNpcs/guide.html) |
+| [Valheim NPCs](packages/ValheimNpcs/README.md) (`Durstie-ValheimNpcs`) | Server-side NPCs. Make creatures surrender, recruit them, and have them follow you, fight, gather, hunt, build from blueprints and work shops (cook, repairman, maintenance worker, farmer). Players need nothing installed: everything is typed in chat (`npc list`). | Full | [README](packages/ValheimNpcs/README.md) · [Field guide](docs/ValheimNpcs/guide.html) |
 
 ### Installing a mod
 
