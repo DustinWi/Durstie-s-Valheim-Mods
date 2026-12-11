@@ -1,0 +1,1256 @@
+<title>Valheim NPCs Field Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans+SC:wght@500;700;800&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sticky rune-stone sidebar of sections + one reading column; commands look like chat lines you can copy. */
+:root {
+  --bg: #e9edef;
+  --surface: #f7f9fa;
+  --surface-2: #dde3e6;
+  --fg: #19222a;
+  --muted: #56646d;
+  --line: #c5ced3;
+  --accent: #2b5878;
+  --accent-soft: #d3e1ea;
+  --brass: #8a5d12;
+  --brass-soft: #f1e3c6;
+  --chat-bg: #1d2429;
+  --chat-fg: #f3e6c4;
+  --chat-name: #e0b25a;
+  --ok: #2f6b3b;
+  --warn: #8c4a12;
+  --admin: #7a2f3b;
+  --admin-soft: #f0d9dc;
+  --font-display: "Alegreya Sans SC", "Alegreya Sans", system-ui, sans-serif;
+  --font-body: "Alegreya Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161a; --surface: #182026; --surface-2: #212a31; --fg: #dde4e8; --muted: #93a2ab; --line: #2e3a42;
+    --accent: #8dbbdb; --accent-soft: #1f3343; --brass: #ddb065; --brass-soft: #3a2f1c;
+    --chat-bg: #0b0f12; --chat-fg: #f3e6c4; --chat-name: #e0b25a;
+    --ok: #7fc28c; --warn: #e2a06a; --admin: #e8a0aa; --admin-soft: #3a2228;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161a; --surface: #182026; --surface-2: #212a31; --fg: #dde4e8; --muted: #93a2ab; --line: #2e3a42;
+  --accent: #8dbbdb; --accent-soft: #1f3343; --brass: #ddb065; --brass-soft: #3a2f1c;
+  --chat-bg: #0b0f12; --chat-fg: #f3e6c4; --chat-name: #e0b25a;
+  --ok: #7fc28c; --warn: #e2a06a; --admin: #e8a0aa; --admin-soft: #3a2228;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h2 { font-size: 1.85rem; letter-spacing: 0.01em; }
+h3 { font-size: 1.2rem; margin-top: 1.6rem; }
+p { margin: 0.7rem 0; }
+code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+:not(pre) > code { background: var(--surface-2); padding: 0.08em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+ul { padding-left: 1.2rem; margin: 0.6rem 0; }
+li { margin: 0.25rem 0; }
+
+.shell { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; padding-block: 32px 80px; }
+@media (max-width: 900px) { .shell { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 16px 64px; } }
+
+/* Sidebar */
+.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; }
+.toc .brand { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; line-height: 1.1; }
+.toc .ver { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+.toc nav { margin-top: 20px; display: flex; flex-direction: column; gap: 1px; border-left: 2px solid var(--line); }
+.toc nav a { color: var(--muted); text-decoration: none; padding: 4px 0 4px 14px; margin-left: -2px; border-left: 2px solid transparent; font-size: 0.95rem; }
+.toc nav a:hover { color: var(--fg); }
+.toc nav a.on { color: var(--accent); border-left-color: var(--accent); font-weight: 500; }
+@media (max-width: 900px) {
+  .toc { position: static; }
+  .toc .brand, .toc .ver { display: none; }
+  .toc nav { flex-direction: row; overflow-x: auto; border-left: 0; border-bottom: 1px solid var(--line); gap: 4px; padding-bottom: 8px; margin: 0 0 8px; scrollbar-width: thin; }
+  .toc nav a { white-space: nowrap; border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; margin: 0; font-size: 0.88rem; }
+  .toc nav a.on { border-color: var(--accent); }
+}
+
+main { min-width: 0; }
+section { padding-top: 56px; scroll-margin-top: 16px; }
+section:first-child { padding-top: 0; }
+.eyebrow { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.78rem; color: var(--brass); margin-bottom: 6px; }
+.lede { font-size: 1.12rem; color: var(--muted); max-width: 64ch; }
+.prose { max-width: 68ch; }
+
+/* Hero */
+.hero h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); font-weight: 800; letter-spacing: 0.005em; }
+.hero .lede { margin-top: 12px; }
+.chatlog { margin-top: 24px; background: var(--chat-bg); color: var(--chat-fg); border-radius: 8px; padding: 16px 18px; font-family: var(--font-mono); font-size: 0.86rem; line-height: 1.7; max-width: 640px; overflow-x: auto; }
+.chatlog .who { color: var(--chat-name); }
+.chatlog .hud { color: #9fb7c7; }
+.chatlog .npc { color: #c9d8a8; }
+.chatlog div { white-space: pre-wrap; }
+
+/* Steps */
+.steps { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; counter-reset: s; }
+.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 0; counter-increment: s; min-width: 0; }
+.steps li::before { content: counter(s); font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; color: var(--brass); display: block; line-height: 1; margin-bottom: 6px; }
+.steps b { display: block; margin-bottom: 4px; }
+
+/* Command chip */
+.cmd { display: inline-flex; align-items: center; gap: 6px; background: var(--chat-bg); color: var(--chat-fg); font-family: var(--font-mono); font-size: 0.84rem; padding: 3px 9px; border-radius: 5px; border: 0; cursor: pointer; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.cmd:hover { outline: 1px solid var(--chat-name); }
+.cmd::after { content: "copy"; font-size: 0.68rem; color: var(--chat-name); opacity: 0; transition: opacity .15s; }
+.cmd:hover::after, .cmd:focus-visible::after { opacity: 1; }
+.cmd.copied::after { content: "copied"; opacity: 1; }
+
+/* Callouts */
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 14px 0; max-width: 68ch; }
+.note.warn { border-left-color: var(--warn); background: var(--brass-soft); }
+.note b:first-child { font-family: var(--font-display); letter-spacing: 0.03em; }
+
+/* Builder */
+.builder { margin-top: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 14px; }
+.builder .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 640px) { .builder .row { grid-template-columns: minmax(0, 1fr); } }
+label.f { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); min-width: 0; }
+input, select { font: inherit; font-family: var(--font-body); font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; width: 100%; min-width: 0; }
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.out { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.out .line { flex: 1 1 260px; min-width: 0; background: var(--chat-bg); color: var(--chat-fg); font-family: var(--font-mono); padding: 10px 14px; border-radius: 6px; overflow-x: auto; white-space: nowrap; }
+.btn { font: inherit; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.04em; background: var(--accent); color: var(--bg); border: 0; border-radius: 6px; padding: 9px 16px; cursor: pointer; }
+.btn:hover { filter: brightness(1.08); }
+.explain { color: var(--muted); font-size: 0.98rem; }
+
+/* Reference */
+.tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 20px 0 12px; }
+.tools input[type=search] { flex: 1 1 260px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 0.86rem; background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 3px 11px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.count { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
+.ref { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.ref article { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 6px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 720px) { .ref article { grid-template-columns: minmax(0, 1fr); } }
+.ref .syn { font-family: var(--font-mono); font-size: 0.86rem; font-weight: 600; overflow-wrap: anywhere; }
+.ref .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.tag { font-family: var(--font-display); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 1px 7px; border-radius: 4px; background: var(--surface-2); color: var(--muted); }
+.tag.admin { background: var(--admin-soft); color: var(--admin); }
+.ref .desc p { margin: 0 0 6px; }
+.ref .ex { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ref .more { font-size: 0.92rem; color: var(--muted); }
+.empty { padding: 24px 0; color: var(--muted); }
+
+/* Orders matrix */
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+@media (max-width: 720px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+.panel h3 { margin-top: 0; }
+dl.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 14px; margin: 10px 0 0; }
+dl.kv dt { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 600; padding-top: 2px; }
+dl.kv dd { margin: 0; }
+@media (max-width: 480px) { dl.kv { grid-template-columns: minmax(0, 1fr); gap: 2px; } dl.kv dd { margin-bottom: 8px; } }
+
+/* Tables */
+.tablewrap { overflow-x: auto; margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.05em; font-size: 0.82rem; text-transform: uppercase; color: var(--muted); background: var(--surface-2); position: sticky; top: 0; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-size: 0.86rem; white-space: nowrap; }
+td .mono { white-space: nowrap; }
+
+/* Signs */
+.signs { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 18px; }
+.sign { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.sign .board { background: linear-gradient(180deg, #7a5532, #5f3f22); color: #fbeacb; font-family: var(--font-mono); font-weight: 600; padding: 14px 16px; text-align: center; font-size: 0.95rem; border-bottom: 3px solid #3d2814; overflow-wrap: anywhere; }
+.sign .body { padding: 12px 16px; font-size: 0.95rem; }
+.sign .body .where { font-size: 0.85rem; color: var(--muted); }
+
+/* Weights + calculator */
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; margin-top: 18px; align-items: start; }
+@media (max-width: 900px) { .calc { grid-template-columns: minmax(0, 1fr); } }
+.biomes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
+.wbtn { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: inherit; font-size: 0.92rem; text-align: left; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; min-width: 0; }
+.wbtn:hover { border-color: var(--accent); }
+.wbtn span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pips { display: inline-flex; gap: 2px; flex: none; }
+.pips i { width: 7px; height: 12px; border-radius: 2px; background: var(--line); }
+.pips i.on { background: var(--brass); }
+.party { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; position: sticky; top: 16px; }
+.party h3 { margin: 0 0 8px; }
+.meter { height: 10px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin: 8px 0 4px; }
+.meter > div { height: 100%; background: var(--ok); transition: width .2s; }
+.meter.over > div { background: var(--admin); }
+.capline { font-family: var(--font-mono); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.bosses { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; margin: 10px 0; font-size: 0.9rem; }
+.bosses label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.bosses input { width: auto; }
+.plist { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; font-size: 0.92rem; }
+.plist li { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin: 0; }
+.plist button { font: inherit; font-size: 0.8rem; background: none; border: 0; color: var(--muted); cursor: pointer; padding: 0 4px; }
+.plist button:hover { color: var(--admin); }
+.muted { color: var(--muted); }
+.small { font-size: 0.88rem; }
+
+/* FAQ */
+details { border-bottom: 1px solid var(--line); padding: 10px 0; max-width: 76ch; }
+details summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; gap: 10px; }
+details summary::before { content: "+"; font-family: var(--font-mono); color: var(--brass); width: 1ch; }
+details[open] summary::before { content: "−"; }
+details summary::-webkit-details-marker { display: none; }
+details > div { padding: 6px 0 4px 22px; }
+
+footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
+</style>
+
+<div class="shell">
+  <aside class="toc">
+    <div class="brand">Valheim NPCs</div>
+    <div class="ver">mod v0.17.12 · server-side</div>
+    <nav id="toc" aria-label="Sections">
+      <a href="#start">Quick start</a>
+      <a href="#talking">Giving orders</a>
+      <a href="#commands">Command reference</a>
+      <a href="#recruiting">Recruiting &amp; capacity</a>
+      <a href="#orders">Jobs &amp; combat</a>
+      <a href="#gathering">Gathering &amp; tools</a>
+      <a href="#hunting">Hunting</a>
+      <a href="#adventure">Adventure mode</a>
+      <a href="#homes">Recruit homes</a>
+      <a href="#chests">Chests &amp; Store signs</a>
+      <a href="#building">Blueprints &amp; building</a>
+      <a href="#shops">Shops, cooking, repairs &amp; upkeep</a>
+      <a href="#farm">The farmer</a>
+      <a href="#signs">Sign cheat sheet</a>
+      <a href="#world">Map &amp; multiplayer</a>
+      <a href="#admin">For admins</a>
+      <a href="#config">Config reference</a>
+      <a href="#faq">Troubleshooting</a>
+    </nav>
+  </aside>
+
+  <main>
+    <!-- QUICK START -->
+    <section id="start" class="hero">
+      <div class="eyebrow">Player guide · v0.17.12</div>
+      <h1>Valheim NPCs Field Guide</h1>
+      <p class="lede">Beat a creature until it yields, take it in, and put it to work. Recruits follow you, fight for you, gather, chop, mine, hunt, build from blueprints, run a cook stall, repair your gear, farm your fields, and keep your town patched up with graded paths. Everything runs on the server, so your game needs no mods. You give orders by typing in chat.</p>
+      <div class="chatlog" aria-label="Example chat">
+        <div class="npc">Greydwarf: I yield! Spare me!</div>
+        <div class="hud">[HUD] Greydwarf (weight 1) surrenders! Type 'recruit' within 60s to take it in.</div>
+        <div><span class="who">You:</span> recruit</div>
+        <div class="hud">[HUD] Sigrid (Greydwarf) joins you (weight 1, capacity 1/5). It will follow you. Try 'npc stop'.</div>
+        <div><span class="who">You:</span> npc Sigrid gather raspberries</div>
+        <div class="npc">Sigrid: I'll fill my arms.</div>
+        <div><span class="who">You:</span> npc list</div>
+        <div class="hud">[HUD] Sigrid (Greydwarf) [1] - gather raspberries, protect - 12m - HP 40/40 - carrying 23/50 Raspberries</div>
+      </div>
+
+      <h3>Your first recruit in five steps</h3>
+      <ol class="steps">
+        <li><b>Fight it down</b>Hit an eligible creature (a Greydwarf is a good first try). When its health first drops below the surrender line with you nearby, it rolls a 25% chance to yield.</li>
+        <li><b>Wait for "I yield!"</b>It stops attacking and faces you. You get a message on screen. It waits 60 seconds.</li>
+        <li><b>Type <code>recruit</code></b>Stand within 10 m and type it in chat. No slash. It joins you and follows.</li>
+        <li><b>Give it a job</b><code>npc Sigrid stop</code> to hold a spot, <code>npc Sigrid gather</code> to collect around you, <code>npc Sigrid hunt boar</code> and so on.</li>
+        <li><b>Check on it</b><code>npc list</code> shows every recruit, its job, combat order, health, distance and what it carries.</li>
+      </ol>
+      <div class="note warn"><b>No leading slash.</b> Type <code>npc follow</code>, never <code>/npc follow</code>. Text starting with <code>/</code> is a client command and never reaches the server.</div>
+    </section>
+
+    <!-- TALKING -->
+    <section id="talking">
+      <div class="eyebrow">Command grammar</div>
+      <h2>Giving orders</h2>
+      <div class="prose">
+        <p>Every order is one chat line (normal chat or shout) that starts with <code>npc</code>, then who you're talking to, then what to do:</p>
+        <p style="font-family:var(--font-mono);font-size:1.05rem;"><b>npc</b> <span style="color:var(--brass)">&lt;recruit | all&gt;</span> <span style="color:var(--accent)">&lt;action&gt;</span> <span class="muted">[options]</span></p>
+        <ul>
+          <li><b>A name</b> (<code>npc Sigrid follow</code>) talks to that one recruit, wherever it is.</li>
+          <li><b>all</b> (<code>npc all follow</code>) talks to every recruit you own, at any distance.</li>
+          <li><b>No name</b> (<code>npc follow</code>) talks to your recruits within 60 m of you. Recruits farther away stay silent, so you can tell who heard you.</li>
+          <li><b>Just a name</b> (<code>npc Sigrid</code>) asks what that recruit is doing. <code>npc all</code> asks everyone.</li>
+        </ul>
+        <p>The old order with the name last (<code>npc follow Sigrid</code>) still works. Names aren't case-sensitive. A recruit can't be named after a command word like <code>stop</code> or <code>all</code>.</p>
+        <p>After a name, these actions work: follow, stop, gather, hunt, adventure, work, home, paths, build, drop, don, doff, repair, protect, fight, flee, hide, name, give, dismiss and status. For <code>fields</code>, put the name last: <code>npc fields Astrid</code>.</p>
+        <p>Replies show as a message in the top-left of your screen, and each recruit that heard you answers with a speech bubble ("On my way!", "Holding here."). Other players nearby see the chat line too.</p>
+      </div>
+      <div class="note"><b>The "NPCs (type npc help)" player.</b> Your Esc player list shows an extra entry with that name. It's how chat reaches the server, so leave it alone. Your recruits also show in that list while they're on the map.</div>
+
+      <h3>Command builder</h3>
+      <p class="muted">Pick who and what. The line updates as you go; copy it and paste it into the game chat.</p>
+      <div class="builder" id="builder">
+        <div class="row">
+          <label class="f" for="b-who">Who
+            <select id="b-who">
+              <option value="name">One recruit by name</option>
+              <option value="all">All my recruits</option>
+              <option value="near">Recruits within 60 m</option>
+            </select>
+          </label>
+          <label class="f" for="b-name">Recruit name
+            <input id="b-name" type="text" value="Sigrid" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="f" for="b-act">Action
+            <select id="b-act"></select>
+          </label>
+        </div>
+        <label class="f" for="b-opt" id="b-optwrap">Option
+          <input id="b-opt" type="text" list="b-optlist" autocomplete="off" spellcheck="false">
+          <datalist id="b-optlist"></datalist>
+        </label>
+        <div class="out">
+          <div class="line" id="b-line" aria-live="polite">npc Sigrid follow</div>
+          <button class="btn" id="b-copy" type="button">Copy</button>
+        </div>
+        <div class="explain" id="b-explain"></div>
+      </div>
+    </section>
+
+    <!-- COMMAND REFERENCE -->
+    <section id="commands">
+      <div class="eyebrow">Every command, checked against the mod's code</div>
+      <h2>Command reference</h2>
+      <p class="lede">Search by word ("chest", "tool", "boar") or filter by topic. Click any example to copy it.</p>
+      <div class="tools">
+        <input type="search" id="q" placeholder="Search commands…" aria-label="Search commands">
+        <div class="chips" id="cats" role="group" aria-label="Filter by topic"></div>
+      </div>
+      <div class="count" id="count"></div>
+      <div class="ref" id="ref"></div>
+    </section>
+
+    <!-- RECRUITING -->
+    <section id="recruiting">
+      <div class="eyebrow">Surrender, weight and capacity</div>
+      <h2>Recruiting &amp; capacity</h2>
+      <div class="prose">
+        <h3>How surrender works</h3>
+        <ul>
+          <li>The first time an eligible creature's health drops below its surrender line (20% of max health by default, 40–50% for weak creatures like Greylings and Necks) with a player within 30 m, it rolls once. Default chance: 25%.</li>
+          <li>On success it stops attacking, freezes facing the nearest player and says "I yield!". It can't be hurt while it waits.</li>
+          <li>Type <code>recruit</code> within 10 m before 60 seconds are up. If nobody does, it goes back to fighting (the server can set it to run off and despawn instead).</li>
+          <li>A creature that failed its roll never rolls again. A one-hit kill is just a kill.</li>
+          <li>Any nearby player may recruit it by default. The server can restrict it to the player who was nearest when it yielded.</li>
+        </ul>
+        <h3>Who can be recruited</h3>
+        <ul>
+          <li>Any non-boss monster with normal monster AI.</li>
+          <li><b>Never</b> tameable creatures (Boar, Wolf, Lox, Hen, Asksvin…) and never passive animals like Deer or Hare. Vanilla taming is untouched.</li>
+        </ul>
+        <h3>Weight and capacity</h3>
+        <p>Each recruit costs its <b>weight</b>: in every biome the weakest enemy weighs 1 and the strongest weighs 5. You start with <b>5 capacity</b> and gain <b>+5 for every boss the world has defeated</b> (shared by everyone on the server). Creatures not in the table (for example from other mods) weigh 3. <code>npc list</code> shows <code>Capacity used: 4/10</code> and each recruit's weight in brackets.</p>
+      </div>
+
+      <div class="calc">
+        <div>
+          <div class="biomes chips" id="biomes" role="group" aria-label="Filter by biome"></div>
+          <div class="wgrid" id="wgrid"></div>
+          <p class="small muted" style="margin-top:10px">Click a creature to add it to your party on the right.</p>
+        </div>
+        <div class="party" aria-live="polite">
+          <h3>Party planner</h3>
+          <div class="small muted">Bosses defeated on your world</div>
+          <div class="bosses" id="bosses"></div>
+          <div class="capline" id="capline"></div>
+          <div class="meter" id="meter"><div></div></div>
+          <ul class="plist" id="plist"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section id="orders">
+      <div class="eyebrow">Two independent settings</div>
+      <h2>Jobs &amp; combat orders</h2>
+      <div class="prose">
+        <p>Every recruit has a <b>job</b> (what it does) and, separately, a <b>combat order</b> (what it does about danger). Changing one keeps the other. While it deals with danger its job pauses; afterwards a follower catches up and a stationed recruit walks back to its spot.</p>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <h3>Jobs</h3>
+          <dl class="kv">
+            <dt>follow</dt><dd>Walks behind you, runs to catch up, uses pathfinding, and teleports to you when more than 60 m away (portals) or stuck for 8 s.</dd>
+            <dt>stop</dt><dd>Holds the spot where it stands, and walks back there after a fight.</dd>
+            <dt>gather</dt><dd>Collects around where you gave the order. See <a href="#gathering">Gathering</a>.</dd>
+            <dt>hunt</dt><dd>Hunts game around where you stood. See <a href="#hunting">Hunting</a>.</dd>
+            <dt>adventure</dt><dd>With <code>adventure on</code>, a gatherer or hunter whose spot ran dry goes out on its own to find more. See <a href="#adventure">Adventure mode</a>.</dd>
+            <dt>build</dt><dd>Builds a saved blueprint at a sign. See <a href="#building">Building</a>.</dd>
+            <dt>work</dt><dd>Works a shift at its shop. See <a href="#shops">Shops</a>.</dd>
+          </dl>
+          <p class="small muted">A new <code>follow</code> or <code>stop</code> always ends the current job.</p>
+        </div>
+        <div class="panel">
+          <h3>Combat orders</h3>
+          <dl class="kv">
+            <dt>protect</dt><dd><b>Default.</b> Attacks monsters within 15 m of you that are hunting someone, and anything that hits the recruit. When you're far away it only defends itself.</dd>
+            <dt>fight</dt><dd>Attacks any wild monster within 20 m of itself.</dd>
+            <dt>flee</dt><dd>Runs from danger within 15 m (or anything that hits it), then goes back to its job after 5 s of calm.</dd>
+            <dt>hide</dt><dd>Runs to the nearest base within 150 m and waits for 10 s of calm. No base in range: it flees.</dd>
+          </dl>
+          <p class="small muted">Protect and fight give up a chase 30 m from where the recruit belongs. They never attack players, tamed animals, other recruits or passive animals, and recruit hits never damage buildings.</p>
+        </div>
+      </div>
+      <div class="prose">
+        <h3>Bases and healing</h3>
+        <p>A "base" is the vanilla area where monsters don't spawn: around a workbench, campfire, hearth, bonfire, torches, beds, portals or crafting stations. A recruit inside a base with no hostile within 20 m heals 2% of its max health per second on top of normal regeneration, pausing for 5 s after it's hit. Recruits pick a spot that can't burn (workbench, bed, chests) over a fire and never stand in flames.</p>
+        <h3>Real bodies</h3>
+        <p>While any player is within 100 m, a recruit has a real body: physics, collisions, swimming, health, damage and death. A recruit that dies is gone for good, drops its normal loot and you get "Your X has died." Far from every player it has no body and stands frozen, like any vanilla creature. <code>npc list</code> then shows "no body (far away)".</p>
+      </div>
+    </section>
+
+    <!-- GATHERING -->
+    <section id="gathering">
+      <div class="eyebrow">Gather, chop, mine</div>
+      <h2>Gathering &amp; tools</h2>
+      <div class="prose">
+        <p><code>npc Sigrid gather</code> collects everything pickable within 30 m of where you gave the order: berries, mushrooms, flint, stones, branches, thistle, crops, honey from beehives, and stackable items lying on the ground (never gear). Add a resource to collect only that: <code>npc Sigrid gather raspberries</code>, <code>npc gather flint</code>. Names are English item names or prefab names, singular or plural. Unknown names are refused.</p>
+        <p><b>Lists and groups:</b> name several resources separated by commas (or "and"): <code>npc Sigrid gather blueberries, raspberries, mushrooms</code>. You can also use the same <a href="#chests">group words as Store signs</a>, like <code>berries</code>, <code>mushrooms</code>, <code>wood</code>, <code>ore</code> or <code>cooking</code>, and mix them with item names: <code>npc Sigrid gather cooking, flint</code>. <code>cooking</code> means every raw cooking ingredient (berries, mushrooms, honey, thistle, carrots, turnips, raw meat on the ground...) used by cooking stations, the cauldron and the oven.</p>
+        <h3>Carrying and storing</h3>
+        <ul>
+          <li>For one resource a recruit uses <b>one carry slot</b>: one item type, up to a full stack.</li>
+          <li>For a list or a group word it also fills its <b>pouch</b> (3 extra slots, <code>[Hunt] PouchSlots</code>), so it carries up to 4 kinds before a chest trip.</li>
+          <li>When the stack is full, or that item runs out nearby, it puts it in the nearest chest within 20 m that has room. It uses a matching <a href="#chests">Store chest</a> within 150 m before any ordinary chest.</li>
+          <li>At every chest stop it unloads <b>everything</b> it carries: hands plus any hunting pouch slots (never its tool). Whatever that chest won't take goes to the next chest on the same trip.</li>
+          <li>At base it uses any chest within 50 m of the base spot (the fire, bed or workbench it picked), so storage across the yard counts.</li>
+          <li>Chests it will use: any chest a player built, not open by someone, not someone else's private chest, not behind someone else's ward. Never carts, ships, gravestones, world loot chests, <a href="#chests">gear lockers</a> or <a href="#shops">shop</a> chests. A chest within about 1 m of a shop's pieces (floor, stairs, walls) counts as the shop's, so set storage chests at least 2 m away.</li>
+          <li>Full with no chest near: it hauls the stack to the nearest base within 150 m. No base either: it complains and follows you, moaning every ~30 s until you <code>npc drop</code> or it reaches a chest.</li>
+          <li>Nothing left to gather: it stores what it carries, walks to the nearest base and <b>waits at base</b>. Every 30 s it checks its old spot and goes back when bushes have regrown. No base in range: it follows you.</li>
+          <li>It drops what it carries when dismissed, killed, or told <code>npc drop</code>. The carry slot survives restarts.</li>
+        </ul>
+        <h3>Chopping and mining</h3>
+        <p>Name a wood or stone resource and the recruit chops or mines for it: <code>npc Sigrid gather wood</code>, <code>fine wood</code>, <code>core wood</code>, <code>stone</code>, <code>copper</code>, <code>tin</code>. Plain <code>npc gather</code> never chops or mines.</p>
+        <ul>
+          <li>It needs a tool with chop or pickaxe damage (axe, pickaxe, battleaxe) and fetches one from its <b>gear locker</b> first.</li>
+          <li>Vanilla rules apply: the tool's tier must be high enough for the tree or rock, damage modifiers count, and the tool wears down per swing like yours. A broken tool goes to the <a href="#repair">repair shop</a> if its repairman is working, otherwise back to the locker, and another is taken if there is one.</li>
+          <li>Trees fall and drops spawn just as when a player chops. It finishes logs, stumps and started rocks before starting new trees.</li>
+        </ul>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <h3>Set up a gear locker</h3>
+          <ol>
+            <li>Build a chest. It gets a blank sign on its front automatically.</li>
+            <li>Edit that sign to read <code>Recruit: Sigrid</code>. Any sign works as long as it touches the chest.</li>
+            <li>Put an axe or pickaxe inside.</li>
+            <li>Type <code>npc Sigrid don</code>, or order <code>npc Sigrid gather wood</code>.</li>
+          </ol>
+          <p class="small muted">The locker must be within 150 m of the recruit. Renaming a recruit unlinks its locker until you change the sign.</p>
+        </div>
+        <div class="panel">
+          <h3>Tool commands</h3>
+          <dl class="kv">
+            <dt>don</dt><dd>Walk to the locker and take the best tool.</dd>
+            <dt>doff</dt><dd>Walk to the locker and put the tool back.</dd>
+            <dt>repair</dt><dd>Take damaged gear to the <a href="#repair">repair shop</a>.</dd>
+          </dl>
+          <p class="small muted">One tool slot. The tool is saved with the recruit, shown in <code>npc list</code>, and dropped if it dies or is dismissed. Your game won't show the tool in its hands; that's a vanilla limit.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUNTING -->
+    <section id="hunting">
+      <div class="eyebrow">Meat, leather, trophies</div>
+      <h2>Hunting</h2>
+      <div class="prose">
+        <p><code>npc Sigrid hunt</code> hunts any game within <b>80 m of where you stand</b> when you give the order: deer, hare, boar, chickens and other animals. Name one to hunt only that: <code>npc Sigrid hunt boar</code>, <code>npc hunt neck</code>. Any wild non-boss creature can be named. <code>hunt game</code> and <code>hunt anything</code> mean the same as no animal.</p>
+        <ul>
+          <li><b>Never</b> tamed animals, animals someone has started taming (fed), or animals inside someone else's ward.</li>
+          <li>It kills with its own attacks. It gives up on an animal after 30 s or if it runs far out of the area, and leaves that one alone for a minute. Combat orders still apply to monsters.</li>
+          <li>After a kill it waits a moment for the drops, then picks everything up into its hands plus a <b>pouch of 3 extra slots</b> (one boar drops meat, leather and maybe a trophy). <code>npc list</code> shows the pouch.</li>
+          <li>Before looking for live game it picks up drops of the animals it hunts already lying in the hunting ground.</li>
+          <li>Full: it takes the catch to a chest (Store chests first), or makes a trip to base and comes back.</li>
+          <li>No game for 60 s: it stores its catch and waits at base, checking every 30 s. Animals only spawn near players, so it may wait until someone passes by.</li>
+        </ul>
+      </div>
+      <div class="note"><b>Feed your cook.</b> Put a chest with <code>Store: Raw meat</code> inside a cook's shop and hunters bring the meat straight there. See <a href="#shops">Shops</a>.</div>
+    </section>
+
+    <!-- ADVENTURE -->
+    <section id="adventure">
+      <div class="eyebrow">When the spot runs dry</div>
+      <h2>Adventure mode</h2>
+      <div class="prose">
+        <p><code>npc Sigrid adventure on</code> lets a gatherer or hunter go out on its own once its spot has run out. It's off by default, per recruit. <code>npc Sigrid adventure</code> shows the setting and how the current trip is going; <code>adventure off</code> lets a trip underway finish, then it stays home.</p>
+        <ul>
+          <li><b>When:</b> it has run out, is <b>waiting at base</b> and carries nothing. It looks for the nearest patch holding about 10 items of what it was ordered to collect, up to <b>600 m</b> from its spot. You get a message: where it's going, which biome, and roughly when it'll be back.</li>
+          <li><b>How:</b> near a player it walks for real. Out of everyone's range it is simulated: it travels at walking speed, works the patch, and comes back the same way. On the map its icon reads <b>"Sigrid (adventuring)"</b> and moves along the route.</li>
+          <li><b>What it takes:</b> only real things on land someone has already explored. Bushes are marked picked and regrow as usual. Trees and rocks are removed completely, with no stumps or logs left. Hunted animals are removed. A cooking gatherer goes for plants; for meat, give it <code>hunt</code>.</li>
+          <li><b>What it leaves alone:</b> tamed animals and ones being tamed, anything in someone else's ward, anything within 25 m of something a player built (farms, bases), beehives, and any spot a player is near. If you ride up to where it's working, it waits until you leave.</li>
+          <li><b>Tools:</b> the same tier rules as at home. The tool wears with every simulated swing. If it breaks, the trip ends and that tree or rock yields nothing.</li>
+          <li><b>Danger:</b> it never goes into a biome harder than its own home biome, or across deep water. About 15% of trips bring it back hurt (half that in easier biomes). It never dies out there unless the server turns that on. Below 60% health it rests at base before going again.</li>
+          <li><b>Coming home:</b> it unloads like usual (Store chests first, then a chest near the base), tells you what it brought, and sets out again. If nothing is worth the trip, it tells you why once and looks again every 10 minutes.</li>
+          <li><b>Calling it back:</b> any new order ends the trip. It walks home first, then obeys. <code>follow</code> brings it straight to you. Trips pause while you're offline.</li>
+        </ul>
+      </div>
+      <div class="note"><b>Needs a base.</b> Adventures start from waiting at base, so the gatherer or hunter needs a base (fire, bed or workbench) within 150 m of its spot. Without one, it follows you when it runs out.</div>
+    </section>
+
+    <!-- HOMES -->
+    <section id="homes">
+      <div class="eyebrow">Settings without a keyboard</div>
+      <h2>Recruit homes</h2>
+      <div class="prose">
+        <p>A home is a building where you set a recruit up by <b>hitting signs</b> instead of typing, which is handy on a controller or console. A home only changes settings; it doesn't change where the recruit lives or works.</p>
+        <ul>
+          <li><b>Mark the house:</b> put a sign <code>Home: Sigurd</code> on the building. A sign reading only <code>Home</code> claims your nearest recruit and is rewritten with its name.</li>
+          <li><b>Dials:</b> blank signs touching the building (chained through walls and floors) become dials within about 2 s: <b>Status, Job, Combat, Adventure, Category, Apply</b>, given out nearest the Home sign first. Six blank signs = all of them. Signs on chests never become dials.</li>
+          <li><b>Pick your own layout:</b> write <code>Status</code>, <code>Job</code>, <code>Combat</code>, <code>Adventure</code>, <code>Category</code> (or <code>Target</code>) or <code>Apply</code> on a sign and it takes that role. The sign that had the role turns back into a plain sign and stays one. Blueprints don't save sign text, so label signs after the house is built.</li>
+          <li><b>Hit to change:</b> punch or hit a dial with anything; the sign takes no damage. Job goes follow, stop, gather, hunt, work (only with a Shop sign). Combat goes protect, fight, flee, hide. Adventure toggles on/off. Category lists Store group words while gathering (anything, meat, berries, wood…) and animals while hunting (any game, boar, deer…). Hitting Status sends the full status line to chat.</li>
+          <li><b>Apply:</b> with an Apply sign, hits only pick a value (orange, "not saved - hit Apply"). The Apply sign shows how many changes are waiting and counts down 30 s. Hit it to carry them all out, exactly like the chat commands would (gather/hunt start where they would from chat; a new category keeps the current spot). Miss the countdown and the dials go back. Without an Apply sign, every hit takes effect at once.</li>
+          <li><b>Always current:</b> dials re-read the recruit every 2 s, so chat orders show up on them too.</li>
+          <li><b>Only the owner</b> can turn a recruit's dials; other players get a "not yours" message.</li>
+          <li><b>Removing:</b> dials can't be hammered down while the Home sign stands. Remove the Home sign first; the dials go blank and can be removed.</li>
+        </ul>
+      </div>
+      <div class="note"><b>Check a home:</b> <code>npc Sigurd home</code> lists where each dial is (and how far from the Home sign) and which ones are missing.</div>
+    </section>
+
+    <!-- CHESTS -->
+    <section id="chests">
+      <div class="eyebrow">Where the haul goes</div>
+      <h2>Chests &amp; Store signs</h2>
+      <div class="prose">
+        <h3>Automatic signs</h3>
+        <p>Every chest you build gets a blank sign on its front, once, when a player is nearby. Edit the text to tell recruits what the chest is for. These signs can't be damaged or removed with the hammer, but you can edit the text. The sign disappears (no wood back) when its chest is destroyed. Chests that already have a sign touching them are skipped.</p>
+        <p>Only a sign that <b>touches</b> a chest belongs to it. If a sign touches two chests, the nearer one wins. This applies to <code>Store:</code> and <code>Recruit:</code> signs alike.</p>
+        <h3>Store chests</h3>
+        <p>Write <code>Store:</code> and a list of items: <code>Store: Blueberries</code>, <code>Store: Raw meat, Deer meat</code>, <code>Store: Meat</code>. English item names or prefab names, plurals fine, or one of these group words. The same words work for <code>npc gather</code>, so <code>Store: Cooking</code> next to the cook catches what <code>npc Sigrid gather cooking</code> brings in:</p>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Group word</th><th>Also accepted</th><th>What it covers</th></tr></thead>
+          <tbody id="groups"></tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <ul style="margin-top:14px">
+          <li>A Store chest only takes its listed items, and only recruits fill it.</li>
+          <li>A recruit carrying a matching item uses a Store chest within 150 m before any closer ordinary chest. If it's full the recruit says so and uses another chest.</li>
+          <li>Inside a shop, a Store chest is the one shop chest gatherers and hunters may fill.</li>
+          <li>Edit a chest sign to <code>Recruit: &lt;name&gt;</code> and the chest becomes that recruit's gear locker.</li>
+          <li><code>Repairs</code> and <code>Pickup</code> signs mark a <a href="#repair">repair shop's</a> chests. Gatherers never store resources in them.</li>
+          <li>Before a recruit puts anything in a chest (or takes from it), it holds the chest for a moment so nothing can be lost. If you try to open it right then, nothing happens for a second or two and then it opens. A recruit waits while you have the chest open.</li>
+        </ul>
+        <p><code>npc chests</code> lists the Store chests and lockers within 40 m: what each takes, how full it is, and any item names on the sign the mod didn't recognize.</p>
+      </div>
+    </section>
+
+    <!-- BUILDING -->
+    <section id="building">
+      <div class="eyebrow">Save once, build anywhere</div>
+      <h2>Blueprints &amp; building</h2>
+      <div class="split">
+        <div class="panel">
+          <h3>Save a blueprint</h3>
+          <ol>
+            <li>Put a sign <code>Blueprint: Hut</code> on or next to your building.</li>
+            <li>Place a standing torch (any fire piece that takes fuel) within 3 m of the sign.</li>
+            <li>Light the torch. The server saves the piece nearest the sign plus every piece touching it, tells you, and puts the torch out again.</li>
+            <li>Light it again any time to re-save.</li>
+          </ol>
+          <p class="small muted">Or type <code>npc blueprint save Hut</code>: it uses a matching Blueprint sign within 30 m, otherwise saves the building around you, facing the way you face.</p>
+        </div>
+        <div class="panel">
+          <h3>Build it</h3>
+          <ol>
+            <li>Place a sign <code>Build: Hut</code> where it should go. The building sits relative to this sign the way it sat relative to the Blueprint sign, so turning the sign turns the building.</li>
+            <li>Type <code>npc Sigrid build Hut</code>, or <code>npc all build</code> to have every recruit help.</li>
+          </ol>
+          <p class="small muted"><code>npc build</code> uses the nearest Build sign within 60 m. Signs where that building already stands (80% or more) are skipped unless there's no other. The reply names the sign's coordinates and the estimated time.</p>
+        </div>
+      </div>
+      <div class="prose">
+        <h3>What recruits do on site</h3>
+        <ul>
+          <li>First they shape the ground under the footprint to match the original site, like the hoe's level-ground (at most 4 m up or down).</li>
+          <li>Then they place pieces bottom-up at <b>10 pieces per minute per recruit</b>. Pieces that already stand are skipped, so a site resumes where it stopped.</li>
+          <li>Posts and pillars that still don't reach the ground get copies stacked under them.</li>
+          <li>While placing they walk around the outside of the building, never through it.</li>
+          <li>No materials needed for now. Pieces count as built by the recruit's owner.</li>
+        </ul>
+        <h3>Sharing</h3>
+        <p>Blueprints are shared by everyone on the server. Only the player who saved one (or an admin) can overwrite or delete it. <code>npc blueprints</code> lists them with piece counts and who saved them.</p>
+      </div>
+    </section>
+
+    <!-- SHOPS -->
+    <section id="shops">
+      <div class="eyebrow">Put a recruit behind the counter</div>
+      <h2>Shops, cooking, repairs &amp; upkeep</h2>
+      <div class="prose">
+        <p>Any building becomes a recruit's workplace with a sign <code>Shop: Leif</code> on it, or <code>Shop: Leif - cook</code> to name the job. The shop is the sign, every player-built piece touching it, and the chests, stations and fires right next to it. Then type <code>npc Leif work</code>.</p>
+        <ul>
+          <li>The worker stands on a rug in the shop if there is one, otherwise about 1 m behind the sign on the building side, facing out. It only walks on the shop's floor.</li>
+          <li>Without a job on the sign, the job comes from what's in the building, checked in this order:
+            <ol>
+              <li>A <b>Hammer</b> on an item stand or armor stand: <b><a href="#upkeep">maintenance worker</a></b>.</li>
+              <li>A <b>Cultivator, Scythe</b> or any item named "pitchfork" on an item stand or armor stand: <b><a href="#farm">farmer</a></b>.</li>
+              <li>Cooking stations, an oven or a cauldron: <b>cook</b>.</li>
+              <li>A workbench, forge, black forge or galdr table: <b><a href="#repair">repairman</a></b>.</li>
+            </ol>
+          </li>
+          <li>To pick the job yourself, write it after the name: <code>Shop: Bjorn - repair</code>. The words in the table below all work.</li>
+          <li><code>npc Leif follow</code> or <code>npc Leif stop</code> ends the shift. The job survives server restarts. Combat orders still apply; afterwards it walks back.</li>
+          <li>It calls out to players passing by now and then.</li>
+          <li>Shop chests are off-limits to gatherers and hunters, except a Store chest for what they carry. A <code>Recruit:</code> locker next to the shop stays a locker.</li>
+        </ul>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Job</th><th>Words after the name on the Shop sign</th></tr></thead>
+          <tbody>
+            <tr><td>cook</td><td class="muted">cook, cooking, chef, kitchen, food, snack, snacks, snackbar, grill, bakery</td></tr>
+            <tr><td>repairman</td><td class="muted">repair, repairs, repairman, repairer, smith, blacksmith, smithy, forge, armorer, armourer, fixer</td></tr>
+            <tr><td>maintenance worker</td><td class="muted">maintenance, maintain, maint, maintainer, handyman, caretaker, janitor, groundskeeper, keeper, upkeep, paths</td></tr>
+            <tr><td>farmer</td><td class="muted">farmer, farm, farming, farmhand, field, fields, crops, grower, gardener</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <h3>The cook</h3>
+        <ul>
+          <li>Puts raw food on cooking stations and ovens for real (players see it) and takes it off before it burns. Taking done food off always comes first, even mid-recipe.</li>
+          <li>Makes cauldron recipes allowed by the cauldron's level, 20 s each.</li>
+          <li>Feeds fires and the oven from fuel in the shop's chests.</li>
+          <li>Takes ingredients from any shop chest. Best food first, up to 10 of each in stock.</li>
+          <li><b>Saves ingredients for better food.</b> Once a cook has made a food, it never spends that recipe's ingredients on a lesser food. After one batch of boar jerky, boar meat stays in the chest until honey arrives, and the cook tells you what it is waiting for. Each cook remembers what it has made, even after a restart. Only recipes a cauldron or oven in the shop can still make count.</li>
+          <li>Puts food in a matching Store chest in the shop (for example <code>Store: Food</code>), else the chest nearest its stand spot.</li>
+        </ul>
+        <h3 id="repair">The repairman</h3>
+        <ul>
+          <li>Give the shop a chest with a <code>Repairs</code> sign (drop-off) and one with a <code>Pickup</code> sign (finished items). With only one chest, it does both.</li>
+          <li>Repairs anything in Repairs by vanilla rules: the item's own station kind must be in the shop, at the recipe's station level (upgrades count, capped at 4). Free, like vanilla.</li>
+          <li>Walks to the right station and hammers away, 5 s per item, broken items first, then the most worn. Done items go to Pickup.</li>
+          <li>Can't fix it here (wrong station, level too low)? It goes to Pickup and you're told why. It's tried again a minute after it's put back.</li>
+          <li>Players can use it too: drop your own weapons and armor in Repairs, collect them from Pickup.</li>
+          <li>If someone has the Pickup chest open, the repairman waits until it's closed before putting the item in.</li>
+        </ul>
+        <h3 id="upkeep">The maintenance worker</h3>
+        <ul>
+          <li>A shack with <code>Shop: Yngvar - maintenance</code> (or another maintenance word from the table above) or a plain <code>Shop: Yngvar</code> with a Hammer on an item stand or armor stand. Then <code>npc Yngvar work</code>. Unlike other workers he leaves his building; with nothing to do he waits at the shack.</li>
+          <li><b>Repairs</b> come first: your pieces within 80 m of the shack below 90% health, the nearest one to him first, 3 s each. Free, and he needs no workbench or forge nearby: he's a skilled hand. (Set [Maintenance] NeedsStation = true for vanilla's station-in-range rule.)</li>
+          <li><b>Paths</b> when nothing needs fixing: every entrance of your shops and homes (buildings with a <code>Home:</code> sign) gets a stop where it meets the ground (a door; no door: the foot of each flight of stairs; else in front of the counter), plus any sign that just says <code>Path</code>.</li>
+          <li><b>Two rounds, then reviews:</b> each new path is graded once, then planned again from the ground he just moved and graded a second time before it's painted. In down time, every 20 minutes he rechecks the path he checked longest ago and touches it up if more than a tenth of it is over 0.3 m off.</li>
+          <li><b>Litter</b> in his down time: stackable items left lying within 80 m of the shack for 2 minutes (not with a player close by) get picked up, a few kinds at a time, and put in chests the way gatherers do (Store chests first, never lockers or shop chests). With no chest that takes them, they go on a pile at the town centre (the junction nearest the middle of town), and he leaves that pile alone.</li>
+          <li>Each entrance leaves straight out for 3 m, then runs to a <b>junction</b>. Entrances whose exits end within about 15 m share one junction, placed in the middle of them but at least 5 m from every entrance and out of other shops' doorways. Junctions link to each other; no path runs straight from door to door.</li>
+          <li>Routes go around buildings (2.5 m clear; your own and world-spawned ruins alike), big rocks and water and pick the easiest ground, not the shortest way. The path follows the land with bumps and dips smoothed out over about 6 m, level across its 2 m width, at most 2 m cut or fill.</li>
+          <li>Ground is never raised into your chests, walls, stairs or floors; foundation posts are fine.</li>
+          <li>The whole plan is worked out when a route is made. He then walks the full path in passes, giving each spot that's still off one fill, cut or level per pass (up to 6 passes, stopping early once a pass finds nothing), and finally paints it as a dirt path. Walking is for show; the work runs on timers.</li>
+          <li><code>npc Yngvar paths</code> lists the links and progress, <code>paths redo</code> plans and grades everything again (otherwise finished paths are remembered across server restarts, and paths whose ground is already within about 0.3 m of the plan are left as they are), and <code>paths show</code> / <code>paths hide</code> put up and take down signs marking junctions, entrances, exit ends and the planned change along each route.</li>
+        </ul>
+        <h3>Gatherers and the repair shop</h3>
+        <ul>
+          <li>Your gatherers use your nearest repair shop within 200 m whose repairman is one of your recruits.</li>
+          <li><b>Tool breaks</b> while the repairman is working: the gatherer stops at its locker (takes a spare, plus any locker gear below 25%), leaves the broken gear in Repairs and goes back to work. No spare: it waits at the shop (up to 10 min) and takes the tool back when it's fixed. Repairman not working: the old way (back to the locker, swap tools).</li>
+          <li><b>On base trips</b> it also drops off a tool below 25%, and collects its repaired gear, which goes into its locker (or its hands, if empty).</li>
+          <li>Items carry the recruit's name while at the shop, so it only takes its own. <code>npc Sigrid</code> shows what's at the shop.</li>
+          <li><code>npc Sigrid repair</code> sends it now with anything damaged, even if the repairman isn't working (things wait there).</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- FARM -->
+    <section id="farm">
+      <div class="eyebrow">Fields that tend themselves</div>
+      <h2>The farmer</h2>
+      <div class="prose">
+        <p>A farmer works from a farm shop and tends your fenced fields within 150 m of it. You pay for planting with seeds or plants in a <b>Payment</b> chest. The harvest goes to a <b>Yield</b> chest.</p>
+        <h3>Set up the farm shop</h3>
+        <p>Before you start: you need a recruit (here Astrid) and a small building for the shop.</p>
+        <ol>
+          <li>Put a sign <code>Shop: Astrid - farmer</code> on the building. Instead of naming the job, you can put a Cultivator, a Scythe or any item whose name contains "pitchfork" on an item stand or armor stand in the building.</li>
+          <li>Put a chest next to the building and edit its sign to <code>Payment</code>.</li>
+          <li>Put another chest next to the building and edit its sign to <code>Yield</code>.</li>
+          <li>Type <code>npc Astrid work</code>.</li>
+        </ol>
+        <p>You should see <code>Off to work: Astrid (farmer).</code> If it says <code>(cook)</code> or <code>(repair)</code>, name the job on the sign.</p>
+        <h3>Make a field</h3>
+        <ol>
+          <li>Level the ground for the field.</li>
+          <li>Fence it with fences, stake walls, palisades or walls. The pieces must touch each other in one run that closes at least 3 sides. The field can be at most 40 x 40 m.</li>
+          <li>Hang a sign on the fence that reads <code>Field: Carrots</code>. The word after <code>Field:</code> is what you want to <b>harvest</b>: <code>Field: Carrots</code> plants carrot seeds and grows carrots; <code>Field: Carrot seeds</code> plants carrots and grows seeds.</li>
+          <li>Put the payment in the Payment chest: carrot seeds for a carrot field.</li>
+          <li>Type <code>npc fields Astrid</code>.</li>
+        </ol>
+        <p>You should see each field listed, for example <code>Astrid's fields: Carrots (12, -40) (crop): 48 spots, 0 growing, 0 ripe, 48 empty; needs 48 Carrot seeds (20 in Payment)</code>. The Payment sign also lists what each field still needs, or "paid".</p>
+        <div class="note"><b>Name after the command.</b> Type <code>npc fields Astrid</code>, not <code>npc Astrid fields</code>: the name-first order doesn't work for <code>fields</code>. <code>npc fields</code> alone asks your recruits within 60 m.</div>
+        <h3>What the farmer does</h3>
+        <ul>
+          <li>Cultivates the ground for free, plants in a grid centered in the field and harvests when ripe. Spacing: crops 1.6 times their vanilla grow radius, bushes 2 m, wild plants 1 m, all at least 0.5 m from the fence. Other pieces inside the field are kept clear.</li>
+          <li>Harvests first, then clears dead or spent plants, then cultivates and plants. He fetches payment from the Payment chest as he needs it.</li>
+          <li>Tends only fields whose Field sign you built. With two farms of yours, each field goes to the nearest farm.</li>
+          <li>Gatherers leave plants inside fields alone.</li>
+          <li>Plants grow only while the server runs.</li>
+        </ul>
+        <h3>What you pay</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Kind</th><th>Examples</th><th>Cost</th><th>Harvest</th></tr></thead>
+            <tbody>
+              <tr><td>Crop</td><td>carrots, turnips, onions, barley, flax</td><td>The plant's vanilla cost (usually 1 seed) per plant, every planting round.</td><td>Vanilla yield, plus any seeds the ripe plant drops.</td></tr>
+              <tr><td>Bush</td><td>raspberries, blueberries, cloudberries</td><td>50 berries per bush, once.</td><td>3 times the vanilla amount when the farmer picks. The bush regrows on its own.</td></tr>
+              <tr><td>Wild plant</td><td>mushrooms, thistle, dandelion</td><td>1 per plant, every round.</td><td>30% extra when the farmer picks (rounded up per field). Grows in 60 minutes; it shows full size while growing and nobody can pick it early.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A partly paid field is partly planted. Wild plants are picked things that aren't crops or bushes and are cooking ingredients or food; meat, eggs and trophies never qualify.</p>
+        <h3>Where the harvest goes</h3>
+        <ol>
+          <li>The harvest first tops up the Payment chest for any field that pays with that item, its own field first.</li>
+          <li>The rest goes to a chest with a <code>Yield</code> (or <code>Harvest</code>) sign. Yield signs list the six most plentiful items inside.</li>
+        </ol>
+        <p>So a <code>Field: Carrots</code> and a smaller <code>Field: Carrot seeds</code> (about a third the size) keep each other going. When every Yield chest is full, ripe plants stay in the field and the farmer tries again every minute.</p>
+        <h3>Biomes and stuck crops</h3>
+        <ul>
+          <li>Crops follow vanilla biome rules. They also don't grow in the Mountain or Deep North biomes (too cold) or the Ashlands (too hot) unless the plant tolerates it. The farmer won't plant such a field and says why.</li>
+          <li>A crop that still hasn't grown 30 minutes after its slowest vanilla grow time (no room, no sun) is pulled up. The farmer keeps its payment and uses it for replanting. He leaves that spot alone for an hour.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SIGNS -->
+    <section id="signs">
+      <div class="eyebrow">Everything you can write on a sign</div>
+      <h2>Sign cheat sheet</h2>
+      <p class="prose">Signs aren't case-sensitive and color tags are ignored. After the keyword use a colon (a space, dash or equals sign also works).</p>
+      <div class="signs">
+        <div class="sign"><div class="board">Recruit: Sigrid</div><div class="body"><div class="where">On a chest (touching it)</div>Makes the chest Sigrid's gear locker for tools. Gatherers never store anything there.</div></div>
+        <div class="sign"><div class="board">Store: Raw meat, Leather</div><div class="body"><div class="where">On a chest (touching it)</div>Only these items go in, brought by recruits from up to 150 m away. Group words like <code>meat</code> or <code>food</code> work.</div></div>
+        <div class="sign"><div class="board">Blueprint: Hut</div><div class="body"><div class="where">On the building, with a torch within 3 m</div>Light the torch to save the building as the blueprint "Hut".</div></div>
+        <div class="sign"><div class="board">Build: Hut</div><div class="body"><div class="where">Where the new building goes</div>Site for <code>npc build</code>. The sign's facing sets the building's facing.</div></div>
+        <div class="sign"><div class="board">Shop: Leif</div><div class="body"><div class="where">On the shop building</div>Leif's workplace for <code>npc work</code>. The job is picked from the stations.</div></div>
+        <div class="sign"><div class="board">Shop: Leif - cook</div><div class="body"><div class="where">On the shop building</div>Same, with the job named: <code>cook</code>, <code>repair</code>, <code>maintenance</code>, <code>farmer</code> or another <a href="#shops">job word</a>.</div></div>
+        <div class="sign"><div class="board">Home: Sigurd</div><div class="body"><div class="where">On the recruit's house</div>Blank signs in the house become hit-to-change <a href="#homes">dials</a> for Sigurd's settings. Plain <code>Home</code> claims your nearest recruit.</div></div>
+        <div class="sign"><div class="board">Job</div><div class="body"><div class="where">On a sign in a home</div>Makes that sign the Job dial (also "Jobs", "Order"). The other dials: Status, Combat (or "Fight"), Adventure, Category (or "Target", "Resource") and Apply (or "Save", "OK", "Confirm").</div></div>
+        <div class="sign"><div class="board">Path</div><div class="body"><div class="where">On a post anywhere near a maintenance shack</div>An extra stop for the <a href="#upkeep">maintenance worker's</a> paths, e.g. by your house or a portal. <code>Path: Portal</code> works too.</div></div>
+        <div class="sign"><div class="board">Repairs</div><div class="body"><div class="where">On a chest in a repair shop</div>Drop-off: the repairman fixes what's in it. Any text starting with "Repair" or "Drop off" works.</div></div>
+        <div class="sign"><div class="board">Field: Carrots</div><div class="body"><div class="where">On the fence around a field</div>A <a href="#farm">farmer's</a> field. The word is what to harvest. Fences, stake walls, palisades or walls closing 3+ sides, up to 40 x 40 m.</div></div>
+        <div class="sign"><div class="board">Payment</div><div class="body"><div class="where">On a chest at a farm</div>Payment for planting. Any word starting with "Pay" works (Pay, Payment, Paid). The farmer rewrites the sign with what its fields still need.</div></div>
+        <div class="sign"><div class="board">Yield</div><div class="body"><div class="where">On a chest at a farm</div>Where the harvest goes. The farmer rewrites the sign with what's inside. "Harvest" works too.</div></div>
+        <div class="sign"><div class="board">Pickup</div><div class="body"><div class="where">On a chest in a repair shop</div>Where finished items go. "Pick up", "Repaired", "Done" and "Ready" work too.</div></div>
+      </div>
+    </section>
+
+    <!-- WORLD -->
+    <section id="world">
+      <div class="eyebrow">Map icons, ownership, other players</div>
+      <h2>Map &amp; multiplayer</h2>
+      <div class="prose">
+        <h3>Recruits on the map</h3>
+        <p>Your recruits show on the map like players: an icon with their name, moving every 2 s. By default you only see your own. <code>npc map off</code> hides yours (until the server restarts), <code>npc map on</code> shows them again, and <code>npc map</code> alone toggles. They also appear in the Esc player list.</p>
+        <h3>Ownership</h3>
+        <ul>
+          <li>Recruits belong to your <b>character</b>, not your Steam account. Alts don't share recruits, and capacity is per character.</li>
+          <li>Each recruit gets a random name when recruited. The name shows on its health bar, in speech bubbles and in messages. Rename with <code>npc Sigrid name Astrid</code> (one word, up to 16 characters: letters, digits, ' or -).</li>
+          <li>Only you can command your recruits. <code>npc Sigrid give Bjarke</code> hands one to another online player if they have room.</li>
+          <li>While you're offline your recruits rest: they can't be hurt and wild monsters of their own kind ignore them. Their health bar shows "Name (resting)". Followers come back to you when you log in.</li>
+          <li>Other players can hurt your recruits only when both of you have PvP on. You can never hurt your own.</li>
+          <li>Everything is saved in the world file.</li>
+        </ul>
+        <h3>Speech bubbles</h3>
+        <p>Bubbles stay where the recruit was when it spoke. Vanilla games only attach bubbles to players, so they can't follow a walking recruit.</p>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="admin">
+      <div class="eyebrow">Players in the server's adminlist.txt</div>
+      <h2>For admins</h2>
+      <div class="prose">
+        <p>Admin commands are marked <span class="tag admin">admin</span> in the <a href="#commands">command reference</a> (filter by "Admin"). Non-admins get "Only admins can use …".</p>
+        <ul>
+          <li><b>Spawning for tests.</b> Vanilla <code>spawn</code> doesn't work for players on a dedicated server. Use <code>npc spawn Greydwarf 3</code> or <code>npc spawn Troll 1 3</code> (level 3 = two stars).</li>
+          <li><b>Chest signs.</b> If automatic signs land on the back of chests, run <code>npc signs flip</code> once. <code>npc signs remove</code> deletes them within 200 m and those chests won't get new ones.</li>
+          <li><b>Cleaning up.</b> <code>npc listall</code> shows every recruit and owner; <code>npc release &lt;player&gt;</code> dismisses all of a character's recruits, even offline.</li>
+          <li><b>Blueprint files</b> live in <code>BepInEx/config/ValheimNpcs/blueprints/</code>, one JSON each. Files added by hand load at the next server start.</li>
+          <li><b>Install.</b> The DLL goes in <code>BepInEx/plugins/ValheimNpcs/</code> on the dedicated server. Config is <code>BepInEx/config/valheimnpcs.serverside.cfg</code>, created on first run. Players install nothing.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONFIG -->
+    <section id="config">
+      <div class="eyebrow">valheimnpcs.serverside.cfg</div>
+      <h2>Config reference</h2>
+      <p class="lede">Every distance on this page is the default. Server owners can change them here.</p>
+      <div class="tools">
+        <input type="search" id="cq" placeholder="Search settings, e.g. radius, hunt, chest…" aria-label="Search settings">
+        <select id="csec" aria-label="Section" style="flex:0 1 200px"></select>
+      </div>
+      <div class="count" id="ccount"></div>
+      <div class="tablewrap" style="max-height: 640px; overflow-y: auto;">
+        <table>
+          <thead><tr><th>Section</th><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+          <tbody id="cfg"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="eyebrow">When something seems off</div>
+      <h2>Troubleshooting</h2>
+      <div id="faqlist"></div>
+    </section>
+
+    <footer>Valheim NPCs v0.17.12 · server-side BepInEx mod · commands checked against the mod's source.</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const $ = (s, r) => (r || document).querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function copyText(text, el) {
+    const done = () => { if (!el) return; el.classList.add("copied"); setTimeout(() => el.classList.remove("copied"), 1200); };
+    try {
+      navigator.clipboard.writeText(text).then(done, () => fallback(text, done));
+    } catch (e) { fallback(text, done); }
+  }
+  function fallback(text, done) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) {}
+    ta.remove();
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".cmd");
+    if (b) copyText(b.dataset.cmd || b.textContent, b);
+  });
+  const chip = c => `<button type="button" class="cmd" data-cmd="${esc(c)}" title="Copy">${esc(c)}</button>`;
+
+  /* ---------- Commands (from src/ValheimNpcs/Commands) ---------- */
+  const CATS = ["Recruiting", "Jobs", "Combat", "Tools", "Building", "Info", "Admin"];
+  const CMDS = [
+    { cat: "Recruiting", syn: "recruit", desc: "Take in the nearest creature that surrendered, within 10 m. It needs to fit in your capacity. It starts following you.", ex: ["recruit"], kw: "surrender yield take join" },
+    { cat: "Recruiting", syn: "npc <name> name <new>", desc: "Rename a recruit. One word, up to 16 characters (letters, digits, ' or -), not a command word or a name another of your recruits has. Without a recruit name, renames your nearest recruit within 60 m.", ex: ["npc Sigrid name Astrid", "npc name Astrid"], kw: "rename" },
+    { cat: "Recruiting", syn: "npc <name> give <player>", desc: "Hand a recruit to another online player. Their capacity applies. Player names match exactly or by a unique start. Without a recruit name, gives your nearest recruit within 60 m. Off when [Multiplayer] GiveEnabled = false.", ex: ["npc Sigrid give Bjarke"], kw: "transfer trade multiplayer" },
+    { cat: "Recruiting", syn: "npc <name> dismiss", desc: "Release a recruit back to its normal AI. It may attack you. It drops what it carries and its tool. Without a name: the nearest one within 60 m.", ex: ["npc Sigrid dismiss"], more: "The server can make this admin-only ([Debug] DismissAdminOnly).", kw: "release free fire" },
+
+    { cat: "Jobs", syn: "npc [name|all] follow", desc: "Follow you. Ends any other job, including a shop shift or a build.", ex: ["npc follow", "npc all follow", "npc Sigrid follow"], kw: "come" },
+    { cat: "Jobs", syn: "npc [name|all] stop", desc: "Hold position where it stands; it walks back there after a fight. Ends any other job.", ex: ["npc stop", "npc Sigrid stop"], kw: "stay wait hold guard" },
+    { cat: "Jobs", syn: "npc [name|all] gather [resource, resource...]", desc: "Gather within 30 m of where you are: pickables and stackable items on the ground. With resources, only those: a comma list of item names and/or Store group words (berries, mushrooms, cooking...). Lists and groups fill the pouch too. Naming wood, stone or ore makes it chop or mine with a tool from its locker. Loads go into a chest.", ex: ["npc Sigrid gather", "npc gather raspberries", "npc Sigrid gather blueberries, raspberries, mushrooms", "npc Sigrid gather cooking", "npc Bjorn gather flint", "npc Sigrid gather honey", "npc Sigrid gather wood", "npc Sigrid gather copper"], kw: "berries mushrooms flint chop mine wood stone copper tin collect list cooking ingredients group" },
+    { cat: "Jobs", syn: "npc [name|all] hunt [animal]", desc: "Hunt within 80 m of where you stand. No animal = any game (deer, hare, boar, chickens…). Never tamed animals or ones being tamed. The catch goes into a chest, Store chests first.", ex: ["npc Sigrid hunt", "npc Sigrid hunt boar", "npc hunt neck", "npc all hunt deer"], kw: "meat leather boar deer hare neck game pouch" },
+    { cat: "Jobs", syn: "npc [name|all] adventure [on|off]", desc: "Adventure mode: when its gathering or hunting spot runs out, it goes out on its own (up to 600 m, explored land, no biomes harder than its own) to find more, brings it home and goes again. Without on/off: shows the setting and the trip.", ex: ["npc Sigrid adventure on", "npc all adventure off", "npc Sigrid adventure"], kw: "explore roam expedition trip far away simulated" },
+    { cat: "Jobs", syn: "npc [name|all] work", desc: "Work at its shop: the building with a sign 'Shop: <name>' (within 150 m of the recruit or you). The job (cook, repair, maintenance or farmer) comes from the sign ('Shop: Leif - cook'), else from a Hammer or Cultivator on a stand, else from the shop's stations. The reply names the job. follow or stop ends the shift.", ex: ["npc Leif work", "npc Bjorn work"], kw: "shop cook repair repairman smith job stall maintenance handyman farmer farm" },
+    { cat: "Jobs", syn: "npc fields [name|all]", desc: "A farmer's fields: spots growing, ripe, empty and to clear, and what each still needs in the Payment chests. Fields with a problem (fence, biome) say what's wrong.", ex: ["npc fields Astrid", "npc fields"], more: "Put the name after 'fields'. 'npc Astrid fields' is refused with: 'fields' isn't something you can tell a recruit.", kw: "farm farmer crops seeds payment yield" },
+    { cat: "Info", syn: "npc <name> home", desc: "The recruit's home (a building with a 'Home: <name>' sign): where each dial sign is and which are missing. Hit dials to pick settings, then Apply.", ex: ["npc Sigurd home"], kw: "house dial console controller apply status signs" },
+    { cat: "Jobs", syn: "npc [name] paths [redo|show|hide]", desc: "A maintenance worker's path network: links, junctions and progress. redo plans and grades everything again; show (or signs) puts up signs marking junctions, entrances, exit ends and the planned change along each route; hide takes them down.", ex: ["npc Yngvar paths", "npc Yngvar paths redo", "npc Yngvar paths show", "npc Yngvar paths hide"], kw: "maintenance road junction grade level terrain debug" },
+    { cat: "Jobs", syn: "npc [name|all] drop", desc: "Drop everything it carries (hands and hunting pouch) at its feet.", ex: ["npc Sigrid drop", "npc drop"], kw: "carry pouch unload" },
+
+    { cat: "Combat", syn: "npc [name|all] protect", desc: "Default order. Attack monsters within 15 m of you that are hunting someone, plus anything that hits the recruit.", ex: ["npc all protect"], kw: "defend guard" },
+    { cat: "Combat", syn: "npc [name|all] fight", desc: "Attack any wild monster within 20 m of the recruit.", ex: ["npc Sigrid fight"], kw: "attack aggressive" },
+    { cat: "Combat", syn: "npc [name|all] flee", desc: "Run away from danger, then return to the job after 5 s of calm.", ex: ["npc Sigrid flee"], kw: "run passive" },
+    { cat: "Combat", syn: "npc [name|all] hide", desc: "Run to the nearest base within 150 m and wait for 10 s of calm. Flees if there's no base.", ex: ["npc all hide"], kw: "base workbench safe" },
+
+    { cat: "Tools", syn: "npc [name|all] don", desc: "Walk to its gear locker (a chest with a 'Recruit: <name>' sign) and take the best tool.", ex: ["npc Sigrid don"], kw: "axe pickaxe locker equip" },
+    { cat: "Tools", syn: "npc [name|all] doff", desc: "Walk to its gear locker and put its tool back.", ex: ["npc Sigrid doff"], kw: "axe pickaxe locker unequip" },
+    { cat: "Tools", syn: "npc [name|all] repair", desc: "Take its damaged tool and locker gear to your nearest repair shop (within 200 m), and collect anything of its there that's ready. Works even if the repairman isn't working.", ex: ["npc Sigrid repair", "npc all repair"], kw: "fix broken durability smith forge workbench" },
+
+    { cat: "Building", syn: "npc blueprint save <name>", desc: "Save the building around a 'Blueprint: <name>' sign within 30 m. With no such sign, saves the building around you, facing your way. Lighting the torch by the sign does the same.", ex: ["npc blueprint save Hut"], kw: "capture record" },
+    { cat: "Building", syn: "npc blueprint delete <name>", desc: "Delete a blueprint. Only the player who saved it, or an admin. 'remove' works too.", ex: ["npc blueprint delete Hut"], kw: "remove" },
+    { cat: "Building", syn: "npc blueprints", desc: "List saved blueprints with their piece count and who saved them. 'npc blueprint' and 'npc blueprint list' do the same.", ex: ["npc blueprints"], kw: "list" },
+    { cat: "Building", syn: "npc [name|all] build [blueprint]", desc: "Build at the nearest 'Build: <blueprint>' sign within 60 m. Levels the ground, then places 10 pieces per minute per recruit. No materials needed.", ex: ["npc Sigrid build Hut", "npc all build", "npc build Starter Hut"], kw: "construct house" },
+
+    { cat: "Info", syn: "npc <name|all>", desc: "What that recruit is doing: job, combat order, distance, health, carry, pouch and tool. 'npc <name> status' is the same.", ex: ["npc Sigrid", "npc all", "npc Sigrid status"], kw: "status" },
+    { cat: "Info", syn: "npc list", desc: "All your recruits with their weight, job, combat order, distance, health and what they carry, plus your capacity. Recruits within 60 m call out \"Here!\".", ex: ["npc list"], kw: "capacity weight" },
+    { cat: "Info", syn: "npc chests", desc: "Chests within 40 m with a 'Store:', 'Recruit:', 'Repairs' or 'Pickup' sign: what each takes and how full it is. Also lists the Store group words.", ex: ["npc chests"], kw: "store locker storage" },
+    { cat: "Info", syn: "npc map [on|off]", desc: "Show or hide your recruits on the map. No option toggles. Off lasts until the server restarts.", ex: ["npc map off", "npc map on"], kw: "icons minimap" },
+    { cat: "Info", syn: "npc help", desc: "Show all commands in game. A bare 'npc' does the same.", ex: ["npc help"], kw: "commands" },
+
+    { cat: "Admin", admin: true, syn: "npc spawn <Prefab> [count] [level]", desc: "Spawn creatures 5 m in front of you: count 1–20 (default 1), level 1–10 (default 1; level 2 = 1 star). Vanilla 'spawn' doesn't work on a dedicated server. Off when [Debug] SpawnEnabled = false.", ex: ["npc spawn Greydwarf 3", "npc spawn Troll 1 3"], kw: "debug test" },
+    { cat: "Admin", admin: true, syn: "npc ripen <crop|all>", desc: "For testing: everything growing in every working field within 100 m of you (all, or that crop's fields) is ripe right away.", ex: ["npc ripen carrots", "npc ripen all"], kw: "farm field grow debug test" },
+    { cat: "Admin", admin: true, syn: "npc forcerecruit", desc: "Instantly recruit the nearest eligible creature within 10 m, ignoring surrender and capacity. Off when [Debug] ForceRecruitEnabled = false.", ex: ["npc forcerecruit"], kw: "debug test" },
+    { cat: "Admin", admin: true, syn: "npc signs [remove|redo|flip]", desc: "Automatic chest signs within 200 m. remove: delete them (those chests won't get new ones). redo: replace them. flip: switch which side is a chest's front and redo. No option: count them.", ex: ["npc signs flip", "npc signs remove", "npc signs redo"], kw: "chest auto" },
+    { cat: "Admin", admin: true, syn: "npc listall", desc: "Every recruit in the world, its owner, whether the owner is online, its job and distance.", ex: ["npc listall"], kw: "everyone" },
+    { cat: "Admin", admin: true, syn: "npc release <player>", desc: "Dismiss all recruits of a character, online or offline. Uses the character name.", ex: ["npc release Bjarke"], kw: "dismiss cleanup" },
+    { cat: "Admin", admin: true, syn: "npc fakeowner", desc: "Testing: give your nearest recruit to an always-offline fake player 'TestViking', or take it back.", ex: ["npc fakeowner"], kw: "test multiplayer offline" },
+    { cat: "Admin", admin: true, syn: "npc debug", desc: "Body and terrain state of the nearest recruit within 60 m, for diagnosing stuck or floating bodies.", ex: ["npc debug"], kw: "diagnose" }
+  ];
+
+  const catBox = $("#cats");
+  let activeCat = "All";
+  ["All"].concat(CATS).forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = c;
+    b.setAttribute("aria-pressed", c === activeCat ? "true" : "false");
+    b.addEventListener("click", () => { activeCat = c; catBox.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); renderRef(); });
+    catBox.appendChild(b);
+  });
+  const q = $("#q");
+  q.addEventListener("input", renderRef);
+  function renderRef() {
+    const terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const list = CMDS.filter(c => (activeCat === "All" || c.cat === activeCat) &&
+      terms.every(t => (c.syn + " " + c.desc + " " + (c.kw || "") + " " + c.ex.join(" ") + " " + c.cat + (c.admin ? " admin" : "")).toLowerCase().includes(t)));
+    $("#count").textContent = list.length + " of " + CMDS.length + " commands";
+    $("#ref").innerHTML = list.length ? list.map(c => `
+      <article>
+        <div><div class="syn">${esc(c.syn)}</div><div class="tags"><span class="tag">${c.cat}</span>${c.admin ? '<span class="tag admin">admin</span>' : ""}</div></div>
+        <div class="desc"><p>${esc(c.desc)}</p>${c.more ? `<p class="more">${esc(c.more)}</p>` : ""}<div class="ex">${c.ex.map(chip).join("")}</div></div>
+      </article>`).join("") : `<div class="empty">No command matches "${esc(q.value)}". Try a shorter word.</div>`;
+  }
+  renderRef();
+
+  /* ---------- Builder ---------- */
+  const ACTIONS = {
+    follow:  { opt: null, say: n => `${n} follow you.` },
+    stop:    { opt: null, say: n => `${n} hold position where they stand.` },
+    gather:  { opt: "Resource (optional)", list: ["raspberries", "blueberries", "mushrooms", "berries, mushrooms", "cooking", "honey", "flint", "stone", "wood", "fine wood", "core wood", "copper", "tin", "thistle", "dandelion"], say: (n, o) => o ? `${n} collect ${o} within 30 m of you. Wood, stone and ore mean chopping or mining with a locker tool.` : `${n} collect anything pickable within 30 m of you.` },
+    hunt:    { opt: "Animal (optional)", list: ["boar", "deer", "hare", "neck", "chicken"], say: (n, o) => o ? `${n} hunt ${o} within 80 m of where you stand.` : `${n} hunt any game within 80 m of where you stand.` },
+    adventure: { opt: "On or off", list: ["on", "off"], one: true, say: (n, o) => o === "off" ? `${n} stop adventuring (a trip underway finishes first).` : o === "on" ? `${n} go out to find more when their spot runs dry, then bring it home.` : `Shows ${n.replace(/^Your /, "your ")} adventure setting and trip.` },
+    work:    { opt: null, say: n => `${n} go to the shop whose sign names them and work there.` },
+    home:    { opt: null, one: true, say: n => `Shows where ${n.replace(/^Your /, "your ")} home dials are and which are missing.` },
+    build:   { opt: "Blueprint (optional)", list: ["Starter Hut", "Hut"], say: (n, o) => `${n} build ${o ? "'" + o + "'" : "the blueprint"} at the nearest matching Build sign within 60 m.` },
+    drop:    { opt: null, say: n => `${n} drop what they carry at their feet.` },
+    protect: { opt: null, say: n => `${n} switch to protect: defend you and themselves. The job stays.` },
+    fight:   { opt: null, say: n => `${n} switch to fight: attack any wild monster within 20 m. The job stays.` },
+    flee:    { opt: null, say: n => `${n} switch to flee: run from danger. The job stays.` },
+    hide:    { opt: null, say: n => `${n} switch to hide: run to the nearest base when in danger. The job stays.` },
+    don:     { opt: null, say: n => `${n} fetch the best tool from their gear locker.` },
+    doff:    { opt: null, say: n => `${n} put their tool back in the gear locker.` },
+    repair:  { opt: null, say: n => `${n} take damaged gear to the nearest repair shop and collect what's ready.` },
+    fields:  { opt: null, nameAfter: true, say: n => `Lists the fields of ${n.replace(/^Your /, "your ").replace(/^All /, "all ")}: growing, ripe, empty and what each needs. The name goes after 'fields'.` },
+    paths:   { opt: "Option (optional)", list: ["redo", "show", "hide"], one: true, say: (n, o) => o === "redo" ? `${n} plan and grade every path again.` : o === "show" ? `${n} put up signs marking the path plan.` : o === "hide" ? `${n} take the path signs down.` : `Lists ${n.replace(/^Your /, "your ")} paths and progress.` },
+    status:  { opt: null, say: n => `Shows what ${n.replace(/^Your /, "your ")} doing.` },
+    name:    { opt: "New name", list: [], one: true, say: (n, o) => `Renames ${n} to ${o || "…"}.` },
+    give:    { opt: "Player name", list: [], one: true, say: (n, o) => `Gives ${n} to ${o || "another online player"}.` },
+    dismiss: { opt: null, one: true, say: n => `Releases ${n} to normal AI. It may attack you.` }
+  };
+  const bWho = $("#b-who"), bName = $("#b-name"), bAct = $("#b-act"), bOpt = $("#b-opt"), bOptWrap = $("#b-optwrap"), bLine = $("#b-line"), bEx = $("#b-explain");
+  Object.keys(ACTIONS).forEach(a => { const o = document.createElement("option"); o.value = a; o.textContent = a; bAct.appendChild(o); });
+  function cleanWord(s) { return (s || "").trim().split(/\s+/)[0] || ""; }
+  function build() {
+    const act = bAct.value, A = ACTIONS[act];
+    const who = bWho.value;
+    bName.disabled = who !== "name";
+    bOptWrap.hidden = !A.opt;
+    if (A.opt) {
+      bOptWrap.firstChild.textContent = A.opt;
+      $("#b-optlist").innerHTML = (A.list || []).map(x => `<option value="${esc(x)}">`).join("");
+    }
+    const nm = cleanWord(bName.value) || "Sigrid";
+    const opt = A.opt ? bOpt.value.trim() : "";
+    let target = who === "name" ? nm : who === "all" ? "all" : "";
+    let note = "";
+    if (A.one && who === "all") { target = ""; note = " This one works on a single recruit, so 'all' isn't used: without a name it picks the nearest one."; }
+    let parts = ["npc"];
+    if (A.nameAfter) { parts.push(act); if (target) parts.push(target); target = ""; }
+    else if (target) parts.push(target);
+    if (A.nameAfter) { /* action already added */ }
+    else if (act === "status") { if (!target) parts.push(""); }
+    else parts.push(act);
+    if (act === "status" && !target) parts = ["npc", "list"];
+    if (opt) parts.push(opt);
+    const line = parts.filter(Boolean).join(" ");
+    bLine.textContent = line;
+    let subj = who === "name" ? nm : who === "all" ? "All your recruits" : "Your recruits within 60 m";
+    if (A.one && who !== "name") subj = "your nearest recruit within 60 m";
+    if (act === "status" && who === "name") subj = nm + " is";
+    else if (act === "status") subj = who === "all" ? "all your recruits are" : "your recruits are";
+    bEx.textContent = A.say(subj, opt) + note;
+  }
+  [bWho, bName, bAct, bOpt].forEach(el => el.addEventListener("input", build));
+  bAct.addEventListener("change", () => { bOpt.value = ""; build(); });
+  $("#b-copy").addEventListener("click", e => copyText(bLine.textContent, null) || (e.target.textContent = "Copied", setTimeout(() => e.target.textContent = "Copy", 1200)));
+  build();
+
+  /* ---------- Weights (NpcConfig.DefaultWeights) ---------- */
+  const W = {
+    "Meadows": "Greyling:1,Neck:1",
+    "Black Forest": "Greydwarf:1,Skeleton:2,Skeleton_NoArcher:2,Greydwarf_Shaman:2,Ghost:3,Greydwarf_Elite:3,Bjorn:4,Skeleton_Poison:4,Troll:5",
+    "Swamp": "Leech:1,Surtling:2,Blob:2,Draugr:3,Draugr_Ranged:3,Wraith:3,BlobElite:4,Draugr_Elite:4,Abomination:5",
+    "Mountain": "Bat:1,Hatchling:2,Ulv:3,Fenring:4,Fenring_Cultist:4,StoneGolem:5",
+    "Plains": "Deathsquito:1,Goblin:2,GoblinArcher:2,BlobTar:3,GoblinShaman:3,Unbjorn:4,GoblinBrute:5",
+    "Mistlands": "Tick:1,SeekerBrood:1,Seeker:2,Dverger:3,DvergerMage:3,DvergerMageFire:3,DvergerMageIce:3,DvergerMageSupport:3,SeekerBrute:4,Gjall:5",
+    "Ashlands": "Volture:1,Charred_Twitcher:1,Charred_Melee:2,Charred_Archer:2,BlobLava:2,Charred_Mage:3,FallenValkyrie:4,Morgen:5,BonemawSerpent:5",
+    "Ocean": "Serpent:5"
+  };
+  const NICE = { Greydwarf_Shaman: "Greydwarf Shaman", Greydwarf_Elite: "Greydwarf Brute", Skeleton_NoArcher: "Skeleton (melee)", Skeleton_Poison: "Rancid Remains", Draugr_Ranged: "Draugr Archer", Draugr_Elite: "Draugr Elite", BlobElite: "Oozer", Hatchling: "Drake", Fenring_Cultist: "Cultist", StoneGolem: "Stone Golem", Deathsquito: "Deathsquito", Goblin: "Fuling", GoblinArcher: "Fuling Archer", GoblinShaman: "Fuling Shaman", GoblinBrute: "Fuling Berserker", BlobTar: "Growth", SeekerBrood: "Seeker Brood", SeekerBrute: "Seeker Soldier", DvergerMage: "Dvergr Rogue Mage", DvergerMageFire: "Dvergr Fire Mage", DvergerMageIce: "Dvergr Ice Mage", DvergerMageSupport: "Dvergr Support Mage", Dverger: "Dvergr Rogue", Charred_Twitcher: "Charred Twitcher", Charred_Melee: "Charred Warrior", Charred_Archer: "Charred Marksman", Charred_Mage: "Charred Warlock", BlobLava: "Lava Blob", FallenValkyrie: "Fallen Valkyrie", BonemawSerpent: "Bonemaw", Bjorn: "Bear", Unbjorn: "Vile" };
+  const creatures = [];
+  Object.keys(W).forEach(b => W[b].split(",").forEach(p => { const [id, w] = p.split(":"); creatures.push({ id, w: +w, biome: b, name: NICE[id] || id }); }));
+  let biome = "Meadows";
+  const bBox = $("#biomes");
+  ["All"].concat(Object.keys(W)).forEach(b => {
+    const el = document.createElement("button"); el.type = "button"; el.className = "chip"; el.textContent = b;
+    el.setAttribute("aria-pressed", b === biome ? "true" : "false");
+    el.addEventListener("click", () => { biome = b; bBox.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === el ? "true" : "false")); renderW(); });
+    bBox.appendChild(el);
+  });
+  const pips = w => `<span class="pips" aria-label="weight ${w}">${[1,2,3,4,5].map(i => `<i class="${i <= w ? "on" : ""}"></i>`).join("")}</span>`;
+  function renderW() {
+    $("#wgrid").innerHTML = creatures.filter(c => biome === "All" || c.biome === biome)
+      .map((c, i) => `<button type="button" class="wbtn" data-id="${c.id}" title="${esc(c.id)} · ${c.biome} · weight ${c.w}"><span>${esc(c.name)}</span>${pips(c.w)}</button>`).join("");
+  }
+  renderW();
+  const BOSSES = ["Eikthyr", "The Elder", "Bonemass", "Moder", "Yagluth", "The Queen", "Fader"];
+  $("#bosses").innerHTML = BOSSES.map((b, i) => `<label><input type="checkbox" id="boss${i}"> ${b}</label>`).join("");
+  let party = [{ id: "Greydwarf" }, { id: "Neck" }];
+  $("#wgrid").addEventListener("click", e => { const b = e.target.closest(".wbtn"); if (!b) return; party.push({ id: b.dataset.id }); renderParty(); });
+  $("#plist").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (!b) return; party.splice(+b.dataset.i, 1); renderParty(); });
+  $("#bosses").addEventListener("change", renderParty);
+  function renderParty() {
+    const bosses = BOSSES.filter((_, i) => $("#boss" + i).checked).length;
+    const cap = 5 + 5 * bosses;
+    const used = party.reduce((s, p) => s + creatures.find(c => c.id === p.id).w, 0);
+    $("#capline").textContent = `Capacity used: ${used}/${cap}` + (used > cap ? "  (over)" : `  (${cap - used} free)`);
+    const m = $("#meter"); m.classList.toggle("over", used > cap);
+    m.firstElementChild.style.width = Math.min(100, cap ? used / cap * 100 : 0) + "%";
+    $("#plist").innerHTML = party.length ? party.map((p, i) => { const c = creatures.find(x => x.id === p.id); return `<li><span>${esc(c.name)} <span class="muted small">[${c.w}]</span></span><button type="button" data-i="${i}" aria-label="Remove ${esc(c.name)}">remove</button></li>`; }).join("")
+      : `<li class="muted">Empty. Click creatures to add them.</li>`;
+  }
+  renderParty();
+
+  /* ---------- Store groups (Jobs/ChestTags.cs) ---------- */
+  const GROUPS = [
+    ["meat", "meats, raw meats", "Raw meats and neck tails (not cooked)"],
+    ["berries", "berry", "Raw berries"],
+    ["mushrooms", "mushroom", "Raw mushrooms"],
+    ["ore", "ores, metal, metals", "Ores and scrap"],
+    ["wood", "woods, logs", "Wood, fine wood, core wood, round logs, elder bark and other woods"],
+    ["stone", "stones", "Stone, grausten, black marble"],
+    ["leather", "leathers, hides, pelts", "Leather scraps, hides and pelts"],
+    ["trophies", "trophy", "All trophies"],
+    ["food", "foods, cooked, cooked food", "Cooked or crafted food you can eat"],
+    ["cooking", "cook, ingredient, ingredients, cooking ingredient(s)", "Raw cooking ingredients: what cooking stations, the cauldron and the oven use, minus anything crafted"]
+  ];
+  $("#groups").innerHTML = GROUPS.map(g => `<tr><td><span class="mono">${g[0]}</span></td><td class="muted">${g[1]}</td><td>${g[2]}</td></tr>`).join("");
+
+  /* ---------- Config (NpcConfig.cs) ---------- */
+  const CFG = [
+    ["General", "Enabled", "true", "Turn the mod on or off."],
+    ["General", "TickRate", "10", "Recruit updates per second."],
+    ["Commands", "CommandRadius", "60", "Recruits within this many meters answer commands given without a name."],
+    ["Commands", "ChatRelayEnabled", "true", "The extra player-list entry chat is sent to. Required on Steam, or the server never sees chat."],
+    ["Commands", "ChatRelayName", "NPCs (type npc help)", "Name of that entry."],
+    ["Follow", "FollowDistance", "3", "Distance kept behind you."],
+    ["Follow", "RunDistance", "10", "Farther than this, followers run."],
+    ["Follow", "TeleportDistance", "60", "Farther than this, followers are put next to you (portals, falling behind)."],
+    ["Follow", "StuckTeleportSeconds", "8", "A follower stuck this long is put next to you."],
+    ["Follow", "WalkSpeed / RunSpeed", "3 / 7", "Speeds for recruits without a body only."],
+    ["Bodies", "Enabled", "true", "Real bodies (collisions, pathfinding, damage, death). false = old invulnerable puppets."],
+    ["Bodies", "PlayerRange", "100", "A recruit has a body only while a player is this close."],
+    ["Bodies", "FallbackDelay", "5", "Seconds to wait for a body before moving the recruit the old way."],
+    ["Recruit", "MarkAsTamed", "true", "Recruits count as tamed: monsters attack them, players can't hurt them outside PvP."],
+    ["Recruit", "ShowNames", "true", "Show the recruit's name on its health bar."],
+    ["Recruit", "Radius", "10", "Range of the 'recruit' command."],
+    ["Recruit", "CaptorOnly", "false", "Only the player nearest the creature when it yielded may recruit it."],
+    ["Recruit", "BaseCapacity", "5", "Capacity per character before bosses. -1 = no limit."],
+    ["Recruit", "BossCapacityBonus", "+5 per boss", "Extra capacity per world boss key, as globalkey:amount (defeated_eikthyr:5 … defeated_fader:5). Shared by everyone."],
+    ["Recruit", "Weights", "per-biome 1–5 table", "Weight of each creature, Prefab:weight."],
+    ["Recruit", "DefaultWeight", "3", "Weight of creatures not in the table."],
+    ["Surrender", "Enabled", "true", "Creatures may surrender."],
+    ["Surrender", "Chance", "0.25", "Chance an eligible creature yields. Rolled once per creature."],
+    ["Surrender", "ChanceOverrides", "(empty)", "Per creature, e.g. Greydwarf:0.4,Troll:0.05,Dverger:0"],
+    ["Surrender", "HealthThreshold", "0.2", "Share of max health that triggers the roll."],
+    ["Surrender", "HealthThresholdOverrides", "weak creatures 0.4–0.5", "Per creature, Prefab:fraction. Default: Greyling, Neck, Bat, Deathsquito, Tick, Seeker Brood 0.5; Greydwarf, Leech, Volture, Charred Twitcher 0.4."],
+    ["Surrender", "ScanRadius", "30", "Only creatures this close to a player are checked."],
+    ["Surrender", "Timeout", "60", "Seconds to type 'recruit'."],
+    ["Surrender", "TimeoutAction", "Fight", "Fight = back to normal AI. Flee = runs off and despawns."],
+    ["Surrender", "InvincibleSeconds", "-1", "Protection after yielding. -1 = the whole surrender, 0 = none."],
+    ["Surrender", "RecruitablePrefabs", "(empty)", "Whitelist. Empty = any non-boss, non-tameable monster."],
+    ["Multiplayer", "OfflineProtection", "true", "Recruits of offline players can't be hurt and are left alone by their own kind."],
+    ["Multiplayer", "PvpDamage", "true", "Others can hurt your recruits only when both have PvP on. false = never."],
+    ["Multiplayer", "GiveEnabled", "true", "Allow 'npc give'."],
+    ["Combat", "DefaultOrder", "protect", "Combat order for new recruits."],
+    ["Combat", "ProtectRange", "15", "Protect: monsters this close to you."],
+    ["Combat", "FightRange", "20", "Fight: monsters this close to the recruit."],
+    ["Combat", "Leash", "30", "Chases end this far from where the recruit belongs."],
+    ["Combat", "FleeRange", "15", "Flee/Hide: danger this close."],
+    ["Combat", "FleeCalmSeconds", "5", "Flee: calm time before returning to the job."],
+    ["Combat", "HideRange", "150", "Hide: base search range."],
+    ["Combat", "HideCalmSeconds", "10", "Hide: calm time before leaving the base."],
+    ["Combat", "AttackHitDelay", "0.5", "Hit timing when the server's animations don't trigger hits."],
+    ["Healing", "BasePercentPerSecond", "2", "Healing per second inside a base, % of max health. 0 = off."],
+    ["Healing", "NotHurtForSeconds", "5", "Base healing pauses this long after a hit."],
+    ["Healing", "NoEnemiesWithin", "20", "Base healing needs no hostile this close."],
+    ["Gather", "Radius", "30", "Gathering range around where you gave the order."],
+    ["Gather", "ChestRange", "20", "Chests this close to the recruit or its spot are used."],
+    ["Gather", "BaseChestRange", "50", "At base, chests this close to the base spot are used."],
+    ["Gather", "BaseRange", "150", "Base search range when out of resources or chests."],
+    ["Gather", "ResumeCheckSeconds", "30", "A recruit waiting at base checks its old spot this often."],
+    ["Gather", "ComplainSeconds", "30", "How often a recruit with a full stack and nowhere to put it complains."],
+    ["Tools", "DamageMultiplier", "1", "Chop/mine damage times this."],
+    ["Tools", "DurabilityMultiplier", "1", "Tool wear times this. 0 = tools never wear."],
+    ["Tools", "SwingSeconds", "1.5", "Seconds between swings."],
+    ["Tools", "TargetTimeout", "180", "Gives up on one tree or rock after this long."],
+    ["Tools", "LockerRange", "150", "The gear locker is used within this range of the recruit (max 220)."],
+    ["Tools", "SignRange", "3", "How far from a chest a 'Recruit:' sign is looked for (it must also touch the chest)."],
+    ["Hunt", "Radius", "80", "Hunting range around where you stood."],
+    ["Hunt", "ChaseSeconds", "30", "Gives up on an animal after this long."],
+    ["Hunt", "IgnoreSeconds", "60", "An animal that got away is left alone this long."],
+    ["Hunt", "LootSeconds", "2.5", "Wait after a kill before picking up drops."],
+    ["Hunt", "IdleSeconds", "60", "No game this long: store the catch and wait at base."],
+    ["Hunt", "PouchSlots", "3", "Extra carry slots for hunters and for gatherers given a list or group (0–6)."],
+    ["Hunt", "GameAnimals", "Boar,Deer,Hare,Chicken,Hen", "What 'npc hunt' without an animal goes after (plus any passive animal)."],
+    ["Adventure", "Enabled", "true", "Allow adventure mode at all (each recruit still needs 'adventure on')."],
+    ["Adventure", "MaxRange", "600", "How far from its spot an adventurer looks for resources."],
+    ["Adventure", "MinYield", "10", "A patch must hold about this many items to be worth the trip."],
+    ["Adventure", "HarderBiomes", "0", "Biome tiers above its home biome it may enter (Meadows 1 … Ashlands 7)."],
+    ["Adventure", "UnknownCreatureTier", "2", "Home biome tier for creatures the mod doesn't know (other mods)."],
+    ["Adventure", "AvoidBuildings", "25", "Never takes anything this close to something a player built."],
+    ["Adventure", "InjuryChance", "0.15", "Chance per trip to come back hurt (half in easier biomes, more in harder)."],
+    ["Adventure", "InjuryMax", "0.5", "Most of its max health one injury takes (never below 10%)."],
+    ["Adventure", "DeathChance", "0", "Chance per trip to die out there. 0 = never."],
+    ["Adventure", "PickSeconds", "4", "Simulated time per bush or plant."],
+    ["Adventure", "HuntSeconds", "30", "Simulated time per animal."],
+    ["Adventure", "RetryMinutes", "10", "After finding nothing worth the trip, wait this long before looking again."],
+    ["Adventure", "RestHealth", "0.6", "Below this share of health it rests at base first."],
+    ["Chests", "StoreRange", "150", "Store chests this close are used before closer ordinary chests."],
+    ["Chests", "AutoSigns", "true", "Put a blank sign on every player-built chest."],
+    ["Chests", "AutoSignPrefab", "sign", "Piece used for automatic signs."],
+    ["Chests", "FrontYaw", "0", "Which side of a chest is the front. 'npc signs flip' adds 180."],
+    ["Chests", "ScanSeconds", "5", "How often chests are checked for a missing sign."],
+    ["Chests", "ScanRange", "40", "Chests this close to a player are checked."],
+    ["Build", "PiecesPerMinute", "10", "Pieces one recruit places per minute."],
+    ["Build", "MaxBlueprintRadius", "64", "Safety limit when saving (max 120)."],
+    ["Build", "ConnectedOnly", "true", "Save the touching pieces only. false = everything within the radius."],
+    ["Build", "ToggleRange", "3", "The save torch must be this close to the Blueprint sign."],
+    ["Build", "SignRange", "60", "'npc build' looks for a Build sign this close to you."],
+    ["Build", "LevelGround", "true", "Shape the ground before building."],
+    ["Build", "MaxLevelChange", "4", "Raise or lower ground at most this much."],
+    ["Build", "LevelMargin", "1", "Leveling also covers this much around the building."],
+    ["Build", "LevelSecondsPerSpot", "1.5", "Seconds per leveling pass on a 2×2 m spot."],
+    ["Build", "ExtendPosts", "true", "Stack copies under posts that don't reach the ground."],
+    ["Build", "MaxPostExtensions", "8", "At most this many copies under one post."],
+    ["Homes", "RefreshSeconds", "2", "How often home dials are re-written from the recruit's settings."],
+    ["Homes", "ScanRange", "60", "Home signs within this range of a player are kept up to date."],
+    ["Homes", "ApplySeconds", "30", "Changes dialled in wait this long for a hit on Apply, then the dials revert."],
+    ["Shops", "SignRange", "150", "'npc work' looks for the Shop sign this close to the recruit or you (10–250)."],
+    ["Shops", "MaxShopRadius", "20", "Safety limit for a shop's size (max 64)."],
+    ["Shops", "StandBehindSign", "1", "With no rug, the worker stands this far behind the sign."],
+    ["Shops", "Reach", "1.8", "How close the worker walks to a station or chest."],
+    ["Shops", "StuckSeconds", "20", "A worker that can't reach its spot this long is placed on it."],
+    ["Shops", "CalloutSeconds", "90", "About how often an idle worker calls out."],
+    ["Shops", "StockLimit", "10", "The cook stops making a food at this many."],
+    ["Shops", "CraftSeconds", "20", "Seconds per cauldron recipe."],
+    ["Repair", "Seconds", "5", "Seconds a repairman works on one item."],
+    ["Repair", "WornPercent", "25", "On base trips, tools and locker gear below this durability go to the repair shop. Broken tools always go."],
+    ["Repair", "ShopRange", "200", "Recruits use your nearest repair shop within this range (max 220)."],
+    ["Repair", "MaxItems", "6", "Most items a recruit takes to the repair shop per trip."],
+    ["Repair", "WaitMinutes", "10", "A recruit with no spare tool waits at the shop at most this long."],
+    ["Maintenance", "Radius", "80", "A maintenance worker looks after your pieces, shops and Path signs within this range of its shack (max 200)."],
+    ["Maintenance", "RepairBelowPercent", "90", "Pieces below this much health get repaired."],
+    ["Maintenance", "RepairSeconds", "3", "Seconds per repaired piece."],
+    ["Maintenance", "NeedsStation", "false", "true = only repair pieces with their workbench or forge in range, like a player."],
+    ["Maintenance", "Paths", "true", "Grade paths between your shop entrances when there's nothing to repair."],
+    ["Maintenance", "PathWidth", "2", "Path width in meters."],
+    ["Maintenance", "PathMaxChange", "2", "Most the ground on a path is raised or dug, in meters."],
+    ["Maintenance", "PathSmoothing", "6", "Paths follow the land with bumps evened out over this many meters either way. Higher = flatter."],
+    ["Maintenance", "BuildingGap", "2.5", "Paths keep this far from buildings, except where they leave an entrance."],
+    ["Maintenance", "ExitLength", "3", "A path leaves each entrance straight out for this many meters."],
+    ["Maintenance", "JunctionMerge", "15", "Entrances whose exits end within about this distance share one junction."],
+    ["Maintenance", "JunctionDistance", "5", "A junction stays at least this far from every entrance."],
+    ["Maintenance", "PathPasses", "6", "Most full grading passes along a path; stops early once a pass finds nothing to do."],
+    ["Maintenance", "PaintPaths", "true", "Paint finished paths as a dirt path."],
+    ["Maintenance", "SecondRound", "true", "New paths get a second grading round, planned from the ground after the first."],
+    ["Maintenance", "ReviewMinutes", "20", "In down time, recheck one finished path this often and touch it up if needed. 0 = never."],
+    ["Maintenance", "Litter", "true", "In down time, pick up items lying around the village and put them in chests (or a pile at the town centre)."],
+    ["Maintenance", "LitterAgeSeconds", "120", "Items must have lain this long, with no player close, before he takes them."],
+    ["Farm", "FieldRange", "150", "A farmer tends your Field signs within this range of its shop (max 200). With two farms, each field goes to the nearest."],
+    ["Farm", "MaxFieldSize", "40", "Largest field side, in meters (4–80)."],
+    ["Farm", "BushPayment", "50", "Berries paid per bush, once."],
+    ["Farm", "BushYield", "3", "The farmer gets this many times the vanilla amount when he picks his bushes (vanilla: 1 berry). Players picking them get the normal amount."],
+    ["Farm", "SurplusPercent", "30", "Extra yield, in percent, when the farmer picks wild plants (rounded up). Players picking them get the normal 1."],
+    ["Farm", "WildGrowMinutes", "60", "Minutes a wild plant takes to grow."],
+    ["Farm", "ActionSeconds", "1.5", "Seconds per cultivate, plant, harvest or clear."],
+    ["Farm", "CropSpacing", "1.6", "Crop spacing, times the plant's grow radius."],
+    ["Farm", "BushSpacing", "2", "Meters between bushes."],
+    ["Farm", "WildSpacing", "1", "Meters between wild plants."],
+    ["Farm", "FenceGap", "0.5", "Plants keep this far from the fence."],
+    ["Farm", "StuckMinutes", "30", "A crop still not grown this many minutes after its slowest vanilla grow time (no sun, no room) is pulled up. The farmer keeps its payment for replanting."],
+    ["Map", "ShowRecruits", "true", "Show recruits on the map like players."],
+    ["Map", "OnlyOwnRecruits", "true", "Each player sees only their own. false = everyone's, with the owner's name."],
+    ["Speech", "Enabled", "true", "Speech bubbles when recruits answer."],
+    ["Speech", "Range", "40", "Players this close see a bubble."],
+    ["Speech", "Height", "1.8", "Bubble height above the feet."],
+    ["Debug", "ForceRecruitEnabled", "true", "Allow admin 'npc forcerecruit'."],
+    ["Debug", "ForceRecruitRadius", "10", "Range of 'npc forcerecruit'."],
+    ["Debug", "SpawnEnabled", "true", "Allow admin 'npc spawn'."],
+    ["Debug", "DismissAdminOnly", "false", "Only admins may 'npc dismiss'."]
+  ];
+  const csec = $("#csec"), cq = $("#cq");
+  ["All sections"].concat([...new Set(CFG.map(c => c[0]))]).forEach(s => { const o = document.createElement("option"); o.value = s; o.textContent = s; csec.appendChild(o); });
+  function renderCfg() {
+    const terms = cq.value.toLowerCase().trim().split(/\s+/).filter(Boolean), s = csec.value;
+    const rows = CFG.filter(c => (s === "All sections" || c[0] === s) && terms.every(t => c.join(" ").toLowerCase().includes(t)));
+    $("#ccount").textContent = rows.length + " of " + CFG.length + " settings";
+    $("#cfg").innerHTML = rows.length ? rows.map(c => `<tr><td class="muted">[${esc(c[0])}]</td><td><span class="mono">${esc(c[1])}</span></td><td class="num">${esc(c[2])}</td><td>${esc(c[3])}</td></tr>`).join("")
+      : `<tr><td colspan="4" class="muted">No setting matches.</td></tr>`;
+  }
+  cq.addEventListener("input", renderCfg); csec.addEventListener("change", renderCfg);
+  renderCfg();
+
+  /* ---------- FAQ ---------- */
+  const FAQ = [
+    // Chat messages first, then things you see in the world. Each: symptom, then cause and fix.
+    ["Nothing happens when I type a command.", "<b>Cause:</b> the line started with <code>/</code>, or chat isn't reaching the server.<br><b>Fix:</b> type it without a slash, in normal chat or shout. Check that the Esc player list shows \"NPCs (type npc help)\"; that entry is how chat reaches the server."],
+    ["\"Your character hasn't finished loading; try again in a moment.\"", "<b>Cause:</b> you just joined.<br><b>Fix:</b> wait a few seconds and send the command again."],
+    ["\"No recruits within 60m. Use a name or 'all'.\"", "<b>Cause:</b> a command without a name only reaches your recruits within 60 m.<br><b>Fix:</b> use the recruit's name (<code>npc Sigrid follow</code>) or <code>npc all follow</code>."],
+    ["\"You have no recruit named X. See 'npc list'.\"", "<b>Cause:</b> no recruit of yours has that name. Names belong to your character, not your Steam account.<br><b>Fix:</b> type <code>npc list</code> and copy the name from there."],
+    ["\"'x' isn't something you can tell a recruit.\"", "<b>Cause:</b> after a recruit's name, the next word must be one of: follow, stop, gather, hunt, adventure, work, home, paths, build, drop, don, doff, repair, protect, fight, flee, hide, name, give, dismiss or status. <code>fields</code> isn't on that list.<br><b>Fix:</b> check the spelling. For fields, put the name last: <code>npc fields Astrid</code>."],
+    ["\"X needs N capacity; you're using A/B. Dismiss a recruit, or defeat more bosses.\"", "<b>Cause:</b> your recruits' weights would go over your capacity.<br><b>Fix:</b> dismiss a recruit (<code>npc Sigrid dismiss</code>) or defeat another boss (+5 each). The <a href=\"#recruiting\">party planner</a> shows what fits."],
+    ["\"No surrendered creature within 10m.\"", "<b>Cause:</b> nothing has yielded near you, or it waited 60 s and gave up.<br><b>Fix:</b> stand within 10 m of a creature that says \"I yield!\" and type <code>recruit</code> within 60 s."],
+    ["A creature won't surrender.", "<b>Cause:</b> it rolls once, the first time its health crosses the surrender line with a player within 30 m. A failed roll is final, and a big hit can skip past the line. Bosses, tameable creatures (Boar, Wolf, Lox…) and passive animals never surrender.<br><b>Fix:</b> try another creature, and finish it with lighter hits."],
+    ["\"Unknown resource 'x'. Use item names (raspberries, flint...) or groups: …\"", "<b>Cause:</b> a word in your gather list isn't an item name or a group word.<br><b>Fix:</b> use English item names or prefab names, or a <a href=\"#chests\">group word</a>. Separate several with commas."],
+    ["My recruit won't chop or mine.", "<b>Cause:</b> plain <code>gather</code> never chops or mines, or it has no fitting tool.<br><b>Fix:</b> name the resource (<code>npc Sigrid gather wood</code>) and put an axe or pickaxe of a high enough tier in its gear locker: a chest within 150 m whose sign reads <code>Recruit: Sigrid</code> and touches the chest."],
+    ["\"X has no gear locker within 150m…\"", "<b>Cause:</b> the locker sign doesn't touch the chest, names someone else, or the chest is too far.<br><b>Fix:</b> edit the sign on the chest to the recruit's current name. After a rename, edit the sign again."],
+    ["My recruit says it has no chest, but there's one right there.", "<b>Cause:</b> the message names the nearest chest and why it was skipped: for example \"belongs to shop Leif\" (it's within about 1 m of a shop), a locker, someone else's ward, or full.<br><b>Fix:</b> move the chest 2 m from any shop, or fix what the reason says. The server log lists every chest nearby with its reason."],
+    ["My gatherer is standing at base.", "<b>Cause:</b> it ran out of its resource and is waiting.<br><b>Fix:</b> nothing; it checks its old spot every 30 s and goes back when bushes regrow. Give it a new job any time, or turn on <a href=\"#adventure\">adventure</a>."],
+    ["My hunter finds nothing.", "<b>Cause:</b> animals only spawn near players, and the hunting ground is 80 m around where you stood when you gave the order.<br><b>Fix:</b> give the order where game lives. It waits at base and comes back when game shows up."],
+    ["My recruit has adventure on but never leaves.", "<b>Cause:</b> it only sets out while waiting at base with empty hands, after its own spot ran out, and with at least 60% health. If it found nothing worth the trip, it told you why in chat.<br><b>Fix:</b> make sure it has a base (fire, bed or workbench) within 150 m of its spot. It looks again every 10 minutes."],
+    ["My gatherer kept its broken tool instead of going to the repair shop.", "<b>Cause:</b> broken tools only go to the shop while its repairman is working, the shop is within 200 m, and the repairman is one of your recruits.<br><b>Fix:</b> start the shift (<code>npc Bjorn work</code>) or send it anyway with <code>npc Sigrid repair</code>."],
+    ["\"No repair shop within 200m of X…\"", "<b>Cause:</b> none of your recruits runs a repair shop near it.<br><b>Fix:</b> put a <code>Shop: Bjorn</code> sign on a building with a workbench or forge, add chests signed <code>Repairs</code> and <code>Pickup</code>, then <code>npc Bjorn work</code>."],
+    ["The repairman doesn't fix an item.", "<b>Cause:</b> the item's own station isn't in the shop (forge items need a forge, not a workbench), or its level is too low. The message tells you which.<br><b>Fix:</b> add that station or its upgrades. In a building with a kitchen, write <code>Shop: Bjorn - repair</code>."],
+    ["\"No 'Shop: <name>' sign within 150m for X.\"", "<b>Cause:</b> no Shop sign names that recruit near it or you.<br><b>Fix:</b> put a sign <code>Shop: X</code> on the building, using the recruit's current name, and try again."],
+    ["\"Off to work: X (no job found yet).\"", "<b>Cause:</b> the shop has no station or stand item for any job, or the sign names an unknown job.<br><b>Fix:</b> add the station, or name the job on the sign with a <a href=\"#shops\">job word</a>."],
+    ["My maintenance worker stands in his shack.", "<b>Cause:</b> he isn't a maintenance worker, or there aren't two path stops.<br><b>Fix:</b> put a Hammer on an item stand or armor stand in the shack, or write <code>Shop: Yngvar - maintenance</code>. The reply to <code>npc Yngvar work</code> says <code>(maintenance)</code>. Paths need at least two stops (your shops, homes or Path signs) within 80 m."],
+    ["A path goes somewhere odd.", "<b>Cause:</b> paths route around buildings, rocks and water over the easiest ground.<br><b>Fix:</b> type <code>npc Yngvar paths show</code> to see the plan as signs, then <code>paths hide</code>. Add a Path sign for an extra stop, then <code>paths redo</code>. Ground he already moved isn't put back."],
+    ["\"X has no fields: put a sign 'Field: <crop>' on a fence…\"", "<b>Cause:</b> no Field sign you built is within 150 m of the farm, or another farm of yours is nearer.<br><b>Fix:</b> hang a <code>Field: Carrots</code> sign on a field's fence within 150 m of this farm."],
+    ["\"X can't farm the field 'Carrots' at (x, z): the sign isn't attached to a fence.\"", "<b>Cause:</b> the Field sign hangs on something that isn't a fence, stake wall, palisade or wall.<br><b>Fix:</b> move the sign onto the fence itself."],
+    ["\"…the fence needs to wrap at least three sides of the field next to the sign (found N).\"", "<b>Cause:</b> the fence pieces don't touch each other in one run, or close fewer than 3 sides of the area beside the sign.<br><b>Fix:</b> close the gaps so the fence wraps 3 or 4 sides. <code>npc fields Astrid</code> and the first Payment sign (in red) show the problem."],
+    ["\"…the fence around it is bigger than 40x40m ([Farm] MaxFieldSize).\"", "<b>Cause:</b> the connected fence run spans more than 40 m.<br><b>Fix:</b> split it into smaller fields, each with its own Field sign."],
+    ["\"…no crop called 'x'\" or \"x can't be grown in a field\".", "<b>Cause:</b> the word after <code>Field:</code> isn't a crop, berry or pickable cooking ingredient.<br><b>Fix:</b> write what you want to harvest: <code>Field: Carrots</code>, <code>Field: Blueberries</code>, <code>Field: Mushrooms</code>."],
+    ["\"X won't plant the Carrots field at (x, z): it's too cold for Carrots in the Mountain.\"", "<b>Cause:</b> crops follow vanilla biome rules, and don't grow in the Mountain or Deep North biomes (cold) or the Ashlands (heat) unless the plant tolerates it.<br><b>Fix:</b> build the field in a biome where that crop grows."],
+    ["\"X needs a chest at the farm with a 'Payment' sign…\" (or 'Yield')", "<b>Cause:</b> the farm has no chest with that sign next to it.<br><b>Fix:</b> put a chest by the farm building and edit its sign to <code>Payment</code> (any word starting with Pay) or <code>Yield</code> (or Harvest)."],
+    ["The Payment sign says paid, but the field isn't full.", "<b>Cause:</b> plants need room: crops their vanilla spacing, bushes 2 m, wild plants 1 m, and 0.5 m from the fence. The farmer plants a round, then fetches more payment.<br><b>Fix:</b> <code>npc fields Astrid</code> shows how many spots the field has and how many are growing."],
+    ["\"X pulled up a Carrots plant that couldn't grow (no room or no sun?) at (x, z) and kept its payment.\"", "<b>Cause:</b> the crop hadn't grown 30 minutes after its slowest vanilla grow time.<br><b>Fix:</b> clear what shades or crowds that spot. The farmer replants with the same payment and leaves that spot alone for an hour."],
+    ["\"X's Yield chests are full: the rest of the harvest stays in the fields until there's room.\"", "<b>Cause:</b> no Yield chest has room for what he carries.<br><b>Fix:</b> empty a Yield chest or add another. He tries again every minute."],
+    ["\"None of those recruits works as a farmer.\"", "<b>Cause:</b> the recruit isn't on a farm shift.<br><b>Fix:</b> write <code>Shop: Astrid - farmer</code> on its shop (or put a Cultivator on a stand inside), then <code>npc Astrid work</code>."],
+    ["A blank sign in my recruit's home never becomes a dial.", "<b>Cause:</b> it doesn't touch the building, it hangs on a chest, all six roles are taken, or it lost its role when you wrote that role on another sign.<br><b>Fix:</b> write a dial name on it (Status, Job, Combat, Adventure, Category, Apply). <code>npc Sigurd home</code> lists where every dial is."],
+    ["Hitting a dial does nothing.", "<b>Cause:</b> only the recruit's owner can turn its dials. With an Apply sign, picks stay orange until you hit Apply and revert after 30 s.<br><b>Fix:</b> hit Apply within 30 s."],
+    ["The building went up in the wrong spot.", "<b>Cause:</b> <code>npc build</code> uses the nearest Build sign within 60 m.<br><b>Fix:</b> remove old Build signs or name the blueprint (<code>npc Sigrid build Hut</code>). The reply gives the sign's coordinates and distance."],
+    ["Automatic chest signs are on the back of the chests.", "<b>Fix:</b> an admin types <code>npc signs flip</code> once; the signs come back on the other side."],
+    ["A chest didn't open the first time I pressed E.", "<b>Cause:</b> a recruit was putting something in or taking something out. The server holds the chest for a second or two so nothing is lost.<br><b>Fix:</b> wait; it opens for you. If it doesn't, press E again."],
+    ["My recruit is frozen in place far away.", "<b>Cause:</b> with no player within 100 m it has no body and doesn't move, like any vanilla creature.<br><b>Fix:</b> walk closer, or <code>npc Sigrid follow</code>: followers more than 60 m away are put next to you."],
+    ["Speech bubbles hang in the air.", "<b>Cause:</b> a vanilla limit: bubbles only attach to players, so a recruit's bubble stays where it spoke."],
+    ["Can my friend command my recruits?", "No. Only the owner can. Use <code>npc Sigrid give Friend</code> to hand one over."]
+  ];
+  $("#faqlist").innerHTML = FAQ.map(f => `<details><summary>${esc(f[0])}</summary><div>${f[1]}</div></details>`).join("");
+
+  /* ---------- TOC highlight ---------- */
+  const links = [...document.querySelectorAll("#toc a")];
+  const secs = links.map(a => document.getElementById(a.getAttribute("href").slice(1)));
+  function spy() {
+    let cur = secs[0];
+    for (const s of secs) if (s.getBoundingClientRect().top < 140) cur = s;
+    links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur.id));
+  }
+  document.addEventListener("scroll", spy, { passive: true });
+  spy();
+})();
+</script>
